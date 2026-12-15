@@ -1,0 +1,151 @@
+# Words that Wiktionary also lists as a noun/adjective/adverb etc., but that are mostly used as
+# verb forms in running text (or the non-verb is the verb's own participle/nominalization, so
+# counting it does not credit the wrong verb). These DO count towards verb frequency.
+# Everything else Wiktionary lists as a non-verb is dropped automatically (see pipeline/03b-rank.mjs);
+# the dropped words are listed in data/interim/homographs-review.csv.
+# One word per line; text after # is a comment.
+
+# ser / haber / estar / ir
+es
+son
+ser
+era
+eras
+eres
+somos
+ha
+he
+hemos
+hay
+haya
+hayas
+haber
+estado      # "he estado" outweighs the noun in subtitles
+estáis
+van
+ve
+vaya
+vayas
+ido
+
+# hacer / decir / poder / saber / dar / ver / querer...
+hacer
+hace        # "hace tres años" is still hacer
+haces
+haz
+hecho       # participle; "de hecho" also common
+dicho
+dije
+di
+decir
+poder
+saber
+dado
+dan
+ves
+verme
+querer
+querido
+querida
+deber
+vino        # venir > wine in running text
+puesto
+muerto
+muertos
+traje       # traer pret. vs suit: roughly balanced
+
+# common verbs whose non-verb homograph is rarer or related
+pasa
+pasado      # participle (also adj "el año pasado"), credits the right verb
+pasada
+mira
+espera
+vale
+ayuda
+trata
+deja
+deje
+dejo
+dejas
+dejes
+toma
+llama
+llamado
+habla
+hablas
+hablado
+falta
+queda
+quedo
+escucha
+busca
+basta
+anda
+toca
+cuesta
+cae
+bebe
+mata
+saca
+cumple
+corta
+paga
+afecta
+molesta
+despierta
+disculpa
+juro
+amo
+ama
+odio
+pienso
+recuerdo
+deseo
+intento
+lamento
+acabo
+apuesto
+regreso
+gana
+muestra
+vivo
+viva
+sal         # "sal de aquí" (subtitles) vs salt
+leo
+llegue
+detente
+joder
+
+# infinitives that Wiktionary also lists as nouns
+vivir
+comer
+beber
+correr
+cantar
+entender
+sentir
+parecer
+abrir
+
+# participles that credit the right verb
+conocido
+conocida
+oído
+vuelto
+abierto
+abierta
+entendido
+casado
+cerrado
+roto
+seguido
+elegido
+desaparecido
+enviado
+detenido
+preparado
+pedido
+ganado
+escrito
+nacido
+parecido

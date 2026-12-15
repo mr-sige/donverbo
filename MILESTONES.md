@@ -27,16 +27,27 @@ Each milestone ends with a review by the project owner before the next one start
 - Spelling follows RAE 2010 (*rio, guio*). Older accented spellings still match in search.
 - RAE is checked by hand, only for disagreements that remain. No bulk scraping.
 
-## M1: Ranked verb list (pipeline steps 1–3) ⬜
+## M1: Ranked verb list (pipeline steps 1–3) 🟢 (2026-12-15)
 
-- [ ] Step 1: candidate verb list (conjugate-esp, cross-checked with Wiktionary)
-- [ ] Step 2: generate all forms
-- [ ] Step 3: frequency ranking (Leipzig + OpenSubtitles, normalized to per-million and averaged)
-- [ ] Shared clitic-stripping module (used for frequency counting and later by the app)
-- [ ] Stoplist of forms that are mostly not verbs
-- [ ] Tense popularity measured from the corpora
-- [ ] `data/ranking.csv` (rank, infinitive, score)
-- [ ] **Review:** top and bottom of the list, and the stoplist
+- [x] Step 1: candidate verb list from conjugate-esp: 10,567 verbs after folding pronominal
+      variants into their base (the Wiktionary cross-check for missing verbs moves to M2)
+- [x] Step 2: generate all forms (686k forms, both variants kept where two are valid)
+- [x] Step 3: frequency ranking (Leipzig news + web, OpenSubtitles; per-million, written/spoken averaged)
+- [x] Shared clitic-stripping module (`app/js/lib/`), used for frequency counting and by the app
+- [x] Homograph handling: `stoplist.txt`, `keeplist.txt`, Wiktionary part-of-speech data,
+      capitalization and misspelling filters, concentration cap
+- [x] Ambiguous forms split by EM (in proportion to each verb's evidence) instead of evenly
+- [x] Tense popularity: `data/tense-frequency.csv`, `data/tense-frequency-compound.csv`
+- [x] `data/ranking.csv`
+- [x] Tests for accent placement and attaching pronouns (`tests/spanish.test.js`)
+- [ ] **Review:** top and bottom of the list, the stoplist and keeplist
+
+**Tense order** (from the corpora, used within each mood group):
+- Indicative: presente, indefinido, imperfecto, futuro, condicional
+- Subjunctive: presente, imperfecto -ra, imperfecto -se, futuro
+- Non-finite: infinitivo, participio, gerundio
+- Compound (estimated from haber's tenses): perfecto, pluscuamperfecto, perfecto de subj.,
+  pluscuamperfecto de subj. (-ra, -se), condicional perfecto, futuro perfecto
 
 ## M2: Verification (step 4) ⬜
 

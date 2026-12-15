@@ -1,0 +1,18 @@
+# Word forms that are usually NOT verbs. They never count towards verb frequency
+# (pipeline/03b-rank.mjs), even if Wiktionary does not list them as non-verbs or they are in
+# keeplist.txt. Lookup in the app is not affected: typing "como" still finds comer.
+# One form per line; text after # is a comment.
+
+# prepositions / conjunctions / adverbs that are also verb forms
+como        # comer
+para        # parar, parir
+sobre       # sobrar
+entre       # entrar
+bajo        # bajar
+cerca       # cercar
+encima      # encimar
+
+# fixed expressions where the verb form is not used as a verb
+unidos      # Estados Unidos (unir)
+unidas      # Naciones Unidas (unir)
+pese        # pese a (pesar)

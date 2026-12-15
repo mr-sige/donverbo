@@ -5,8 +5,20 @@
   "description": "Spanish verb lookup: a reverse conjugator",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test": "node --test tests/"
+    "data:download": "bash pipeline/00-download.sh",
+    "data:candidates": "node pipeline/01-candidates.mjs",
+    "data:forms": "node pipeline/02-forms.mjs",
+    "data:nonverbs": "node pipeline/03a-nonverbs.mjs",
+    "data:rank": "node pipeline/03b-rank.mjs",
+    "data": "npm run data:download && npm run data:candidates && npm run data:forms && npm run data:nonverbs && npm run data:rank",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@jirimracek/conjugate-esp": "^2.3.6",
+    "verbos": "^0.0.3"
   }
 }

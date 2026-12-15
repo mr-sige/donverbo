@@ -30,8 +30,8 @@ be added to a phone's home screen.
 
 ```
 pipeline/   build-time scripts (Node). They are never shipped.
-data/       pipeline outputs: CSVs, reports and overrides.json are committed;
-            downloads in data/raw/ are not
+data/       hand-edited inputs (overrides, stoplist, keeplist) and reviewed outputs
+            (CSVs, reports) are committed; data/raw/ and data/interim/ are not
 app/        the static site (plain HTML, CSS and JS) that gets deployed
 tests/      tests for reverse lookup and clitic stripping (node:test)
 ```
@@ -47,13 +47,14 @@ npm test
 ```
 
 Each step can also be run on its own, and each writes files you can inspect into `data/`.
-The steps are documented in [pipeline/README.md](pipeline/README.md) *(added in milestone 1)*.
+The steps are documented in [pipeline/README.md](pipeline/README.md).
 
 | Step | Output |
 |---|---|
-| 1. Candidate verb list | `data/candidates.json` |
-| 2. Generate forms | `data/forms.json` |
-| 3. Frequency ranking | `data/ranking.csv` |
+| 0. Download sources | `data/raw/` |
+| 1. Candidate verb list | `data/interim/candidates.json` |
+| 2. Generate forms | `data/interim/forms.json` |
+| 3. Frequency ranking | `data/ranking.csv`, `data/tense-frequency.csv` |
 | 4. Verification against independent sources | `data/verification-report.md`, `data/overrides.json` |
 | 5. English meanings | `data/glosses.json` |
 | 6. Build shipped data | `app/data/*.json` |
