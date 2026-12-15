@@ -1,0 +1,12 @@
+{
+  "name": "reverbo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Spanish verb lookup: a reverse conjugator",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}

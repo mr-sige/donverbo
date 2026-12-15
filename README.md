@@ -1,0 +1,86 @@
+# Reverbo
+
+**A reverse conjugator for Spanish verbs.** Type any verb form you meet while reading,
+such as `vinieras`, `dijo`, `dímelo` or `levantándose`, and you get:
+
+1. the infinitive(s) it comes from
+2. what the form is, e.g. *venir: imperfect subjunctive (-ra), tú*
+3. short English meanings
+4. the full conjugation table, with the matching cell highlighted
+
+Verbs only. No ads, no accounts, no backend. It works offline once loaded, and it can
+be added to a phone's home screen.
+
+> **Status:** in development. See [MILESTONES.md](MILESTONES.md).
+
+## Features
+
+- Instant search that ignores accents and case (`hablo` also finds `habló`; `n` matches `ñ`).
+  Exact-accent matches rank first.
+- Strips attached pronouns from infinitives, gerunds and imperatives: `dímelo → di + me + lo`,
+  `levantaos → levantad + os`, `vámonos → vamos + nos`.
+- Ambiguous forms list every match, most frequent verb first (`fue` → *ser*, *ir*).
+- "Did you mean…" suggestions for typos.
+- Full tables: indicative, subjunctive (including future subjunctive), imperative
+  (affirmative and negative), non-finite forms and compound tenses. Irregular forms
+  are marked.
+- Every lookup is a URL (`#vinieras`), so it can be bookmarked and the back button works.
+
+## Repository layout
+
+```
+pipeline/   build-time scripts (Node). They are never shipped.
+data/       pipeline outputs: CSVs, reports and overrides.json are committed;
+            downloads in data/raw/ are not
+app/        the static site (plain HTML, CSS and JS) that gets deployed
+tests/      tests for reverse lookup and clitic stripping (node:test)
+```
+
+## Rebuilding the data from scratch
+
+Requires Node ≥ 20.
+
+```bash
+npm install
+npm run data      # runs every pipeline step in order
+npm test
+```
+
+Each step can also be run on its own, and each writes files you can inspect into `data/`.
+The steps are documented in [pipeline/README.md](pipeline/README.md) *(added in milestone 1)*.
+
+| Step | Output |
+|---|---|
+| 1. Candidate verb list | `data/candidates.json` |
+| 2. Generate forms | `data/forms.json` |
+| 3. Frequency ranking | `data/ranking.csv` |
+| 4. Verification against independent sources | `data/verification-report.md`, `data/overrides.json` |
+| 5. English meanings | `data/glosses.json` |
+| 6. Build shipped data | `app/data/*.json` |
+
+## Running the app locally
+
+```bash
+npm run serve
+```
+
+The app is fully static, so it can be served from any static host.
+
+## Data sources and licenses
+
+| Source | Used for | License |
+|---|---|---|
+| [@jirimracek/conjugate-esp](https://www.npmjs.com/package/@jirimracek/conjugate-esp) | verb list, conjugations | MIT |
+| [Wiktionary](https://en.wiktionary.org/) via [kaikki.org / wiktextract](https://kaikki.org/) | English meanings, conjugation check | CC BY-SA 4.0 |
+| [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download/Spanish) | frequency ranking | CC BY 4.0 |
+| [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords) (OpenSubtitles) | frequency ranking | CC BY-SA 4.0 |
+| Fred Jehle's verb database via [verbos](https://github.com/miko3k/verbos) | conjugation check (build time only, not shipped) | CC BY-NC-SA 3.0 |
+
+The RAE ([dle.rae.es](https://dle.rae.es/)) was consulted by hand to settle disagreements
+between sources. No RAE content is redistributed.
+
+## License
+
+- **Code** (pipeline and app): MIT. See [LICENSE](LICENSE).
+- **Shipped data** (`app/data/`): CC BY-SA 4.0, because it includes Wiktionary meanings
+  and frequency ranks derived from CC BY-SA data. See [DATA_LICENSE.md](DATA_LICENSE.md).
