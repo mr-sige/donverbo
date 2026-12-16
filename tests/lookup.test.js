@@ -86,3 +86,10 @@ test('suggestions when nothing matches', () => {
   assert.ok(r.suggestions.some((s) => s.form === 'vinieras'), JSON.stringify(r.suggestions));
   assert.equal(search(db, '').kind, 'empty');
 });
+
+test('text shared from other apps is cleaned up', () => {
+  expectFirst('“Vinieras”\n\nExcerpt From\nCien años de soledad\nGabriel García Márquez\nThis material may be protected by copyright.', 'venir isra.1');
+  expectFirst('dijo,', 'decir pret.2');
+  expectFirst('¿Vienes?', 'venir pres.1');
+  expectFirst('  «levántate»  ', 'levantar imp.1+te');
+});

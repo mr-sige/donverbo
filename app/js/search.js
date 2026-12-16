@@ -50,8 +50,20 @@ function compoundMatches(db, auxWord, partWord, proclitics) {
  *   suggestions: [{ form, lemma }]   (when kind is 'none')
  * }
  */
+/**
+ * Clean up text shared from another app: Apple Books sends “word” plus an "Excerpt From…"
+ * footer; selections often carry punctuation (dijo, / ¿Vienes?). Keeps the first line, drops
+ * quotes and punctuation, lowercases.
+ */
+export function cleanQuery(input) {
+  const firstLine = input.split(/\r?\n/).find((l) => l.trim()) || '';
+  return firstLine
+    .replace(/[“”„"«»‹›‘’'`´¿?¡!.,;:()[\]{}…–—*_/\\]/g, ' ')
+    .trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
 export function search(db, input) {
-  const query = input.trim().toLowerCase().replace(/\s+/g, ' ');
+  const query = cleanQuery(input);
   if (!query) return { query, kind: 'empty', results: [], suggestions: [] };
 
   let tokens = query.split(' ');

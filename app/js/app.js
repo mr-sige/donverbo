@@ -1,6 +1,6 @@
 // Reverbo app: loads the data, wires the search box to the URL hash, renders results.
 import { decodeData } from './lib/data.js';
-import { createDB, search } from './search.js';
+import { createDB, search, cleanQuery } from './search.js';
 import { renderResults, hashFor } from './render.js';
 
 const input = document.getElementById('q');
@@ -12,9 +12,19 @@ let db = null;
 // ---- URL hash ⇄ state: "#vinieras" or "#fue/ir" (query / selected verb) ----
 
 function readHash() {
-  const raw = decodeURIComponent(location.hash.slice(1));
-  const [query, lemma] = raw.split('/');
-  return { query: (query || '').replace(/\+/g, ' '), lemma: lemma || null };
+  let raw = location.hash.slice(1);
+  try {
+    raw = decodeURIComponent(raw);
+  } catch {
+    // a malformed link: use it as it is
+  }
+  const slash = raw.lastIndexOf('/');
+  const lemma = slash > 0 && /^[a-záéíóúüñ]+$/.test(raw.slice(slash + 1)) ? raw.slice(slash + 1) : null;
+  const typed = (lemma ? raw.slice(0, slash) : raw).replace(/\+/g, ' ');
+  // Text shared from another app (Apple Books adds quotes and an "Excerpt From…" footer)
+  const query = cleanQuery(typed);
+  if (query !== typed.trim()) history.replaceState(null, '', query ? hashFor(query, lemma) : location.pathname);
+  return { query, lemma };
 }
 
 // While typing, the current history entry is replaced. Once a query has been on screen for a
