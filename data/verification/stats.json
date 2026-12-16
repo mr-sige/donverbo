@@ -1,0 +1,20 @@
+{
+  "verbs": 10661,
+  "inB": 6860,
+  "inC": 581,
+  "cellsAB": 444602,
+  "equalAB": 443398,
+  "cellsC": 35395,
+  "allThreeAgree": 35171,
+  "cellsBMissing": 237,
+  "cellsMulti": 444602,
+  "agreeMulti": 443288,
+  "disagreements": 1401,
+  "disagreementsAB": 1204,
+  "disagreementsAC": 197,
+  "patterns": 565,
+  "unresolved": 0,
+  "unresolvedTop3000": 0,
+  "cliticChecked": 189764,
+  "cliticFailures": 252
+}

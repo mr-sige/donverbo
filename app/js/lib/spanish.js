@@ -79,7 +79,7 @@ export function validCliticSequence(cl) {
 
 /**
  * Attach enclitic pronouns to a host form (infinitive, gerund, affirmative imperative),
- * applying the spelling rules: -mos + nos/se drops the s (vamos+nos → vámonos),
+ * applying the spelling rules: -mos + nos/se/os drops the s (vamos+nos → vámonos, demos+os → démoos),
  * -d + os drops the d (levantad+os → levantaos, except id+os → idos),
  * and the accent is placed by the standard stress rules (di+me+lo → dímelo, dé+me → deme).
  */
@@ -89,7 +89,7 @@ export function attachClitics(host, clitics) {
   const hostNu = nuclei(h);
   let base = h;
   const first = clitics[0];
-  if ((first === 'nos' || first === 'se') && base.endsWith('mos')) base = base.slice(0, -1);
+  if ((first === 'nos' || first === 'se' || first === 'os') && base.endsWith('mos')) base = base.slice(0, -1);
   else if (first === 'os' && base.endsWith('d') && base !== 'id') base = base.slice(0, -1);
 
   const plain = stripAcute(base);
@@ -135,7 +135,7 @@ export function cliticSplits(word) {
 export function hostCandidates({ hostRaw, clitics }) {
   const f = fold(hostRaw);
   const out = [{ key: f, restored: '' }];
-  if (clitics[0] === 'nos' || clitics[0] === 'se') out.push({ key: f + 's', restored: 's' });
+  if (clitics[0] === 'nos' || clitics[0] === 'se' || clitics[0] === 'os') out.push({ key: f + 's', restored: 's' });
   if (clitics[0] === 'os') out.push({ key: f + 'd', restored: 'd' });
   return out;
 }

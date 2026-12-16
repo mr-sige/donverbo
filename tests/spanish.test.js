@@ -27,6 +27,7 @@ test('attachClitics: accent placement and spelling changes', () => {
     ['huid', ['os'], 'huíos'],
     ['vamos', ['nos'], 'vámonos'],
     ['demos', ['se', 'lo'], 'démoselo'],
+    ['demos', ['os'], 'démoos'],
     ['levantando', ['se'], 'levantándose'],
     ['poniendo', ['se', 'lo'], 'poniéndoselo'],
     ['decir', ['se', 'lo'], 'decírselo'],

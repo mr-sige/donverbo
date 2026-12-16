@@ -86,6 +86,8 @@ for (const w of new Set([...sources.news.perMillion.keys(), ...sources.web.perMi
   words.set(w, { written, spoken, pm: (written + spoken) / 2 });
 }
 
+writeFileSync('data/interim/wordfreq.json', JSON.stringify(Object.fromEntries([...words].map(([w, c]) => [w, +c.pm.toPrecision(4)]))));
+
 // Most frequent spelling per accent-folded key, to spot accentless misspellings (numero for número).
 const bestSpelling = new Map();
 for (const [w, c] of words) {

@@ -2,15 +2,469 @@
   "_doc": "Manual corrections applied on top of conjugate-esp output by pipeline/02-forms.mjs. op: add | set | remove. slot: see app/js/lib/tenses.js. Every entry records why and on what authority.",
   "overrides": [
     {
-      "verb": "haber", "tense": "pres", "slot": 2, "op": "add", "forms": ["hay"],
+      "verb": "haber",
+      "tense": "pres",
+      "slot": 2,
+      "op": "add",
+      "forms": [
+        "hay"
+      ],
       "note": "impersonal (there is / there are)",
       "reason": "conjugate-esp lists only 'ha'; the impersonal present 'hay' is missing.",
       "source": "RAE DLE, haber: conjugation and sense 'hay'"
     },
     {
-      "verb": "ir", "tense": "imp", "slot": 3, "op": "add", "forms": ["vamos"],
+      "verb": "ir",
+      "tense": "imp",
+      "slot": 3,
+      "op": "add",
+      "forms": [
+        "vamos"
+      ],
       "reason": "conjugate-esp gives only 'vayamos'. 'vamos' is the usual nosotros imperative of ir, and it is the host form in 'vámonos'.",
       "source": "RAE DPD, ir, 1.1 (vamos / vayamos as the imperative)"
+    }
+  ],
+  "fromVerification": [
+    {
+      "verb": "elegir",
+      "tense": "part",
+      "slot": 0,
+      "op": "add",
+      "forms": [
+        "electo"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "elegir",
+      "tense": "part",
+      "slot": 1,
+      "op": "add",
+      "forms": [
+        "electa"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "elegir",
+      "tense": "part",
+      "slot": 2,
+      "op": "add",
+      "forms": [
+        "electos"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "elegir",
+      "tense": "part",
+      "slot": 3,
+      "op": "add",
+      "forms": [
+        "electas"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "maldecir",
+      "tense": "part",
+      "slot": 0,
+      "op": "add",
+      "forms": [
+        "maldito"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "maldecir",
+      "tense": "part",
+      "slot": 1,
+      "op": "add",
+      "forms": [
+        "maldita"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "maldecir",
+      "tense": "part",
+      "slot": 2,
+      "op": "add",
+      "forms": [
+        "malditos"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "maldecir",
+      "tense": "part",
+      "slot": 3,
+      "op": "add",
+      "forms": [
+        "malditas"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "bendecir",
+      "tense": "part",
+      "slot": 0,
+      "op": "add",
+      "forms": [
+        "bendito"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "bendecir",
+      "tense": "part",
+      "slot": 1,
+      "op": "add",
+      "forms": [
+        "bendita"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "bendecir",
+      "tense": "part",
+      "slot": 2,
+      "op": "add",
+      "forms": [
+        "benditos"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "bendecir",
+      "tense": "part",
+      "slot": 3,
+      "op": "add",
+      "forms": [
+        "benditas"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "aferrar",
+      "tense": "imp",
+      "slot": 1,
+      "op": "add",
+      "forms": [
+        "afierra"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "aferrar",
+      "tense": "imp",
+      "slot": 2,
+      "op": "add",
+      "forms": [
+        "afierre"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "aferrar",
+      "tense": "imp",
+      "slot": 5,
+      "op": "add",
+      "forms": [
+        "afierren"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "aferrar",
+      "tense": "pres",
+      "slot": 0,
+      "op": "add",
+      "forms": [
+        "afierro"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "aferrar",
+      "tense": "pres",
+      "slot": 1,
+      "op": "add",
+      "forms": [
+        "afierras"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "aferrar",
+      "tense": "pres",
+      "slot": 2,
+      "op": "add",
+      "forms": [
+        "afierra"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "aferrar",
+      "tense": "pres",
+      "slot": 5,
+      "op": "add",
+      "forms": [
+        "afierran"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "aferrar",
+      "tense": "psub",
+      "slot": 0,
+      "op": "add",
+      "forms": [
+        "afierre"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "aferrar",
+      "tense": "psub",
+      "slot": 1,
+      "op": "add",
+      "forms": [
+        "afierres"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "aferrar",
+      "tense": "psub",
+      "slot": 2,
+      "op": "add",
+      "forms": [
+        "afierre"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "aferrar",
+      "tense": "psub",
+      "slot": 5,
+      "op": "add",
+      "forms": [
+        "afierren"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "placer",
+      "tense": "fsub",
+      "slot": 5,
+      "op": "add",
+      "forms": [
+        "pluguieren"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "placer",
+      "tense": "imp",
+      "slot": 2,
+      "op": "add",
+      "forms": [
+        "plegue"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "placer",
+      "tense": "isra",
+      "slot": 5,
+      "op": "add",
+      "forms": [
+        "pluguieran"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "placer",
+      "tense": "isse",
+      "slot": 5,
+      "op": "add",
+      "forms": [
+        "pluguiesen"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "placer",
+      "tense": "pret",
+      "slot": 5,
+      "op": "add",
+      "forms": [
+        "pluguieron"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "placer",
+      "tense": "psub",
+      "slot": 2,
+      "op": "add",
+      "forms": [
+        "plegue"
+      ],
+      "resolution": "R2-accept-variants",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "reinar",
+      "tense": "imp",
+      "slot": 1,
+      "op": "remove",
+      "forms": [
+        "reína"
+      ],
+      "resolution": "R1-reinar",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "reinar",
+      "tense": "imp",
+      "slot": 2,
+      "op": "remove",
+      "forms": [
+        "reíne"
+      ],
+      "resolution": "R1-reinar",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "reinar",
+      "tense": "imp",
+      "slot": 5,
+      "op": "remove",
+      "forms": [
+        "reínen"
+      ],
+      "resolution": "R1-reinar",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "reinar",
+      "tense": "pres",
+      "slot": 0,
+      "op": "remove",
+      "forms": [
+        "reíno"
+      ],
+      "resolution": "R1-reinar",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "reinar",
+      "tense": "pres",
+      "slot": 1,
+      "op": "remove",
+      "forms": [
+        "reínas"
+      ],
+      "resolution": "R1-reinar",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "reinar",
+      "tense": "pres",
+      "slot": 2,
+      "op": "remove",
+      "forms": [
+        "reína"
+      ],
+      "resolution": "R1-reinar",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "reinar",
+      "tense": "pres",
+      "slot": 5,
+      "op": "remove",
+      "forms": [
+        "reínan"
+      ],
+      "resolution": "R1-reinar",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "reinar",
+      "tense": "psub",
+      "slot": 0,
+      "op": "remove",
+      "forms": [
+        "reíne"
+      ],
+      "resolution": "R1-reinar",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "reinar",
+      "tense": "psub",
+      "slot": 1,
+      "op": "remove",
+      "forms": [
+        "reínes"
+      ],
+      "resolution": "R1-reinar",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "reinar",
+      "tense": "psub",
+      "slot": 2,
+      "op": "remove",
+      "forms": [
+        "reíne"
+      ],
+      "resolution": "R1-reinar",
+      "source": "Wiktionary"
+    },
+    {
+      "verb": "reinar",
+      "tense": "psub",
+      "slot": 5,
+      "op": "remove",
+      "forms": [
+        "reínen"
+      ],
+      "resolution": "R1-reinar",
+      "source": "Wiktionary"
     }
   ]
 }

@@ -27,8 +27,9 @@ export function buildIndex(verbs) {
 }
 
 // Second-person pronouns that clash with the imperative's addressee:
-// tú takes te but not os; vosotros takes os but not te; usted/ustedes/nosotros take neither.
-const FORBIDDEN = { 1: ['os'], 2: ['te', 'os'], 3: ['te', 'os'], 4: ['te'], 5: ['te', 'os'] };
+// tú takes te but not os; vosotros takes os but not te; usted/ustedes take neither.
+// nosotros takes both as indirect objects (comprémoste un regalo), as Wiktionary lists them.
+const FORBIDDEN = { 1: ['os'], 2: ['te', 'os'], 4: ['te'], 5: ['te', 'os'] };
 function personAllowsClitics(slot, clitics) {
   return !clitics.some((c) => (FORBIDDEN[slot] || []).includes(c));
 }

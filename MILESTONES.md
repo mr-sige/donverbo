@@ -27,7 +27,7 @@ Each milestone ends with a review by the project owner before the next one start
 - Spelling follows RAE 2010 (*rio, guio*). Older accented spellings still match in search.
 - RAE is checked by hand, only for disagreements that remain. No bulk scraping.
 
-## M1: Ranked verb list (pipeline steps 1–3) 🟢 (2026-12-15)
+## M1: Ranked verb list (pipeline steps 1–3) ✅ (2026-12-16)
 
 - [x] Step 1: candidate verb list from conjugate-esp: 10,567 verbs after folding pronominal
       variants into their base (the Wiktionary cross-check for missing verbs moves to M2)
@@ -40,7 +40,7 @@ Each milestone ends with a review by the project owner before the next one start
 - [x] Tense popularity: `data/tense-frequency.csv`, `data/tense-frequency-compound.csv`
 - [x] `data/ranking.csv`
 - [x] Tests for accent placement and attaching pronouns (`tests/spanish.test.js`)
-- [ ] **Review:** top and bottom of the list, the stoplist and keeplist
+- [x] **Review:** accepted (2026-12-16). Verbs with no corpus evidence ship too (when they have a meaning).
 
 **Tense order** (from the corpora, used within each mood group):
 - Indicative: presente, indefinido, imperfecto, futuro, condicional
@@ -49,14 +49,17 @@ Each milestone ends with a review by the project owner before the next one start
 - Compound (estimated from haber's tenses): perfecto, pluscuamperfecto, perfecto de subj.,
   pluscuamperfecto de subj. (-ra, -se), condicional perfecto, futuro perfecto
 
-## M2: Verification (step 4) ⬜
+## M2: Verification (step 4) 🟢 (2026-12-16)
 
-- [ ] Wiktionary conjugation tables parsed (Source B)
-- [ ] Jehle/verbos parsed (Source C)
-- [ ] Every verb × tense × person compared
-- [ ] Disagreements grouped into patterns and resolved, recorded in `data/overrides.json`
-- [ ] Top ~50 irregular verbs checked by hand
-- [ ] `data/verification-report.md`
+- [x] Wiktionary conjugation tables parsed (Source B): 6,860 of our verbs
+- [x] Jehle/verbos parsed (Source C): 581 of our verbs
+- [x] Every verb × tense × person compared: 444,602 cells, 99.70% agree
+- [x] 1,401 disagreements in 8 rules, 0 unresolved; 42 overrides
+- [x] 60 key irregular verbs checked by hand (`data/verification/irregular-check.md`)
+- [x] Clitic stripping checked against 189,764 Wiktionary combined forms
+- [x] 94 verbs missing from conjugate-esp added from Wiktionary (the step-1 cross-check)
+- [x] `data/verification-report.md`
+- [ ] RAE check by hand for the rules marked "pending" (dle.rae.es blocks automated access)
 - [ ] **Review:** the report
 
 ## M3: Shipped data (steps 5–6) ⬜

@@ -5,7 +5,9 @@ import { makeConjugator } from './lib/conjugator.mjs';
 import { TENSES } from '../app/js/lib/tenses.js';
 
 const candidates = JSON.parse(readFileSync('data/interim/candidates.json', 'utf8'));
-const { overrides } = JSON.parse(readFileSync('data/overrides.json', 'utf8'));
+const overridesFile = JSON.parse(readFileSync('data/overrides.json', 'utf8'));
+// hand-written corrections, then the ones generated from verification resolutions (step 4c)
+const overrides = [...overridesFile.overrides, ...(overridesFile.fromVerification || [])];
 const cng = makeConjugator(candidates.filter((c) => c.pron === 'only').map((c) => c.base));
 
 const MAP = {
@@ -14,8 +16,10 @@ const MAP = {
 };
 
 const emptyTable = () => Object.fromEntries(Object.entries(TENSES).map(([k, t]) => [k, Array.from({ length: t.slots }, () => [])]));
+// conjugate-esp occasionally packs two variants into one string ("descrito/descripto")
 const add = (cell, f) => {
-  if (f && f !== '-' && !cell.includes(f)) cell.push(f);
+  if (!f) return;
+  for (const x of f.split('/')) if (x && x !== '-' && !cell.includes(x)) cell.push(x);
 };
 
 function feminineAndPlural(p) {
@@ -41,8 +45,8 @@ function conjugate(c) {
     }
     add(forms.inf[0], cj.Impersonal.Infinitivo);
     add(forms.ger[0], cj.Impersonal.Gerundio);
-    const p = cj.Impersonal.Participio;
-    if (p && p !== '-') {
+    for (const p of (cj.Impersonal.Participio || '').split('/')) {
+      if (!p || p === '-') continue;
       add(forms.part[0], p);
       feminineAndPlural(p).forEach((f, i) => add(forms.part[i + 1], f));
     }
@@ -67,6 +71,8 @@ function conjugate(c) {
 }
 
 const verbs = candidates.map(conjugate);
+// Raw conjugate-esp output, before overrides: step 4 verifies this, so a correction never hides its own disagreement.
+writeFileSync('data/interim/forms-raw.json', '[\n' + verbs.map((v) => JSON.stringify(v)).join(',\n') + '\n]\n');
 const byLemma = new Map(verbs.map((v) => [v.lemma, v]));
 
 let applied = 0;

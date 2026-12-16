@@ -16,6 +16,16 @@ npm run data         # all steps in order
 | 2 | `02-forms.mjs` | candidates, `data/overrides.json` | `data/interim/forms.json` |
 | 3a | `03a-nonverbs.mjs` | kaikki.org Wiktionary extract | `data/interim/nonverbs.json` |
 | 3b | `03b-rank.mjs` | forms, frequency lists, nonverbs, `data/stoplist.txt`, `data/keeplist.txt` | `data/ranking.csv`, `data/tense-frequency*.csv`, `data/interim/ranking.json`, `data/interim/homographs-review.csv` |
+| 4a | `04a-wiktionary-forms.mjs` | kaikki.org extract | `data/interim/wiktionary-forms.json` |
+| 4b | `04b-verify.mjs` | raw forms, Wiktionary, verbos, `data/verification-resolutions.json` | `data/verification/*.csv`, `stats.json` |
+| 4c | `04c-overrides.mjs` (`data:resolve`) | resolutions, disagreements | `data/overrides.json` (`fromVerification`) |
+| 4d | `04d-irregular-check.mjs` | final forms, Wiktionary, verbos | `data/verification/irregular-check.md` |
+| 4e | `04e-missing-verbs.mjs` (`data:resolve`) | Wiktionary, word frequencies | `data/added-verbs.json` |
+| 4f | `04f-report.mjs` | all of the above | `data/verification-report.md` |
+
+`npm run data` runs steps 0–4 (except 4c/4e). Steps 4c and 4e write committed, reviewed inputs
+(`overrides.json`, `added-verbs.json`). Run `npm run data:resolve` after changing
+`verification-resolutions.json`, then `npm run data` again.
 
 `data/interim/` is gitignored because it is fully reproducible. Hand-edited inputs
 (`overrides.json`, `stoplist.txt`, `keeplist.txt`) and reviewed outputs (`ranking.csv`,
@@ -23,7 +33,8 @@ npm run data         # all steps in order
 
 ## Step 1: candidates
 
-All 14,456 verbs that conjugate-esp knows (RAE-based, 97 conjugation models). Pronominal
+All 14,456 verbs that conjugate-esp knows (RAE-based, 97 conjugation models), plus the verbs
+step 4e adds from Wiktionary (`data/added-verbs.json`). Pronominal
 verbs are folded into their base verb (`quedarse` → `quedar`, `irse` → `ir`). The 548 verbs that
 exist only pronominally (`arrepentirse`) keep their `-se` lemma. That leaves **10,567 verbs**.
 
@@ -63,6 +74,23 @@ Tenses and slots are defined in `app/js/lib/tenses.js`.
 
 `ranking.csv` columns: rank, infinitive, score (per million), written and spoken parts, the top
 form's share, whether the cap applied, and the top 4 contributing forms.
+
+## Step 4: verification
+
+Three independent sources are compared cell by cell. **A** is conjugate-esp, compared *before*
+overrides. **B** is the English Wiktionary conjugation tables (kaikki.org). **C** is Fred Jehle's
+database (verbos package, ~650 frequent verbs; build-time only, its license is non-commercial).
+
+- Disagreements are grouped into patterns (`data/verification/patterns.csv`). Each pattern is
+  resolved by a rule in `data/verification-resolutions.json` (keep / add / remove, with rationale and
+  RAE status). Rules that change data become explicit entries in `overrides.json`.
+- The ~60 key irregular verbs are rendered with agreement marks for a hand check.
+- The app's clitic stripping is run against every combined form Wiktionary lists (dímelo...).
+- Wiktionary verbs that conjugate-esp lacks (monitorear, hackear, viralizar...) are added when
+  they occur in the corpora; each gets the conjugate-esp model that best reproduces its
+  Wiktionary table (≥ 95%), so they are verified too.
+
+The result is `data/verification-report.md`.
 
 ### Known limitations
 
