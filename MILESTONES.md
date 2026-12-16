@@ -62,7 +62,7 @@ Each milestone ends with a review by the project owner before the next one start
 - [x] RAE checked by hand for reinar, aferrar, placer, elegir, bendecir, maldecir (2026-12-16); 17 rare verbs (R8) remain "pending"
 - [x] **Review:** accepted (2026-12-16)
 
-## M3: Shipped data (steps 5–6) 🟢 (2026-12-16)
+## M3: Shipped data (steps 5–6) ✅ (2026-12-16)
 
 - [x] English meanings from Wiktionary: max 5 senses, pronominal senses grouped separately
   (986 verbs), region/register labels; sample in `data/glosses-sample.md`
@@ -73,20 +73,24 @@ Each milestone ends with a review by the project owner before the next one start
 - [x] Compact data format (`app/js/lib/data.js`; `glosses: { en: [...] }`, ready for more languages)
 - [x] `app/data/verbs.json`: 6,938 verbs (6,123 with corpus evidence), 450,821 forms;
   5.7 MB raw, 1.3 MB gzip, 0.8 MB brotli; parse + index ≈ 0.65 s in Node (`data/ship-stats.json`)
-- [ ] **Review:** data file, meanings and size statistics
+- [x] **Review:** accepted (2026-12-16)
 
-## M4: The app ⬜
+## M4: The app 🟢 (2026-12-16)
 
-- [ ] Search: instant, ignores accents and case, `n`→`ñ`, clitic stripping, ambiguous forms, suggestions
-- [ ] Result view: form description, meanings, table grouped by mood, highlight, irregular marking
-- [ ] URL hash state and back button
-- [ ] Service worker and manifest (offline, iPhone home screen)
-- [ ] Responsive layout (iPhone SE and desktop)
-- [ ] Design: dark, pink and turquoise, neo-brutalist
-- [ ] Attribution page
-- [ ] Tests: vinieras, dijeron, supiéramos, quepa, oyendo, yendo, dímelo, dáselo, levantaos,
-      vámonos, poniéndoselo, hubiese, cupiera, condujo, fue, ve, sé, como
-- [ ] Deployment
+- [x] Search: instant, ignores accents and case, `n`→`ñ`, clitic stripping, ambiguous forms, suggestions;
+      also pronouns in front (*me levanto*), compound tenses (*he comido*), negative imperative (*no te vayas*)
+- [x] Result view: form description (English and Spanish), meanings (pronominal group first when the
+      form is pronominal), table grouped by mood, highlight, two-level irregular marking, click any form
+- [x] Pronominal table toggle (levantar / levantarse); pronominal-only verbs shown with pronouns
+- [x] URL hash state (`#vinieras`, `#fue/ir`) and back button
+- [x] Service worker and manifest (offline, iPhone home screen)
+- [x] Responsive layout: no horizontal overflow at 320 px (iPhone SE 1st gen) or 375 px
+- [x] Design: dark, pink and turquoise, neo-brutalist
+- [x] Attribution page (`about.html`)
+- [x] Tests: vinieras, dijeron, supiéramos, quepa, oyendo, yendo, dímelo, dáselo, levantaos,
+      vámonos, poniéndoselo, hubiese, cupiera, condujo, fue, ve, sé, como (`tests/lookup.test.js`)
+- [x] Deployment workflow (tests on every push; Pages deploy once the repo is public)
+- [ ] Pages switched on (repo owner: make the repo public, Settings → Pages → Source: GitHub Actions)
 - [ ] **Review:** the app
 
 - Tense order: keep the mood groups, and order tenses within each group by measured frequency.
@@ -95,4 +99,5 @@ Each milestone ends with a review by the project owner before the next one start
 
 ## Open items
 
-_None._
+- Enable GitHub Pages (needs the repo public, or a paid plan): owner action.
+- Vercel: deploy the `app/` folder as a static site (no build step).

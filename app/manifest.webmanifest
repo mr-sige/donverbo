@@ -1,0 +1,17 @@
+{
+  "name": "Reverbo: Spanish verb lookup",
+  "short_name": "Reverbo",
+  "description": "Type any Spanish verb form and find its infinitive, tense, meaning and conjugation table.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e0d12",
+  "theme_color": "#0e0d12",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About &amp; sources · Reverbo</title>
+  <meta name="theme-color" content="#0e0d12">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./" aria-label="Reverbo home">RE<span>VERBO</span></a>
+    <a href="./">← Back to search</a>
+  </header>
+  <main class="prose">
+    <h1>About Reverbo</h1>
+    <p>Reverbo is a reverse conjugator for Spanish verbs. Type a form you meet while reading
+      (<em lang="es">vinieras, dímelo, levantándose</em>) and it tells you which verb it comes from,
+      which tense and person it is, what the verb means, and shows the full conjugation table.</p>
+    <p>It has no ads, no accounts and no server: everything runs in your browser, and after the
+      first visit it works offline. On an iPhone, use <em>Share → Add to Home Screen</em>.</p>
+
+    <h2>How to read the table</h2>
+    <ul>
+      <li><span class="form irr2">Pink bold</span>: an irregular form (<em lang="es">quepo, tuve, duermo</em>).</li>
+      <li><span class="form irr1">Dotted underline</span>: a regular form with a spelling change
+        that keeps the sound (<em lang="es">saqué, venzo, cojo, actúo, leyó</em>).</li>
+      <li><span class="form hit">Highlighted</span>: the form you looked up.</li>
+      <li>Click any form in the table to look it up.</li>
+      <li>Compound tenses (<em lang="es">he comido</em>) and the negative imperative
+        (<em lang="es">no comas</em>) can be typed too.</li>
+    </ul>
+    <p>Forms follow the Real Academia Española and its 2010 spelling rules. <em>Vos</em> forms are not included.</p>
+
+    <h2>Data sources</h2>
+    <table>
+      <thead><tr><th>Used for</th><th>Source</th><th>License</th></tr></thead>
+      <tbody>
+        <tr><td>Conjugations</td>
+          <td><a href="https://github.com/jirimracek/conjugate-esp">conjugate-esp</a> by Jiří Mráček, based on the RAE's conjugation models</td>
+          <td>MIT</td></tr>
+        <tr><td>Meanings, extra verbs, cross-check of every form</td>
+          <td><a href="https://en.wiktionary.org/">English Wiktionary</a>, via the <a href="https://kaikki.org/">kaikki.org</a> extract by Tatu Ylonen</td>
+          <td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></td></tr>
+        <tr><td>Verb frequency (written)</td>
+          <td><a href="https://wortschatz.uni-leipzig.de/en/download/Spanish">Leipzig Corpora Collection</a>: Spanish news 2024 and web 2016 corpora</td>
+          <td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td></tr>
+        <tr><td>Verb frequency (spoken)</td>
+          <td><a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a> by Hermit Dave, from <a href="https://www.opensubtitles.org/">OpenSubtitles</a> 2018</td>
+          <td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></td></tr>
+        <tr><td>Cross-check of frequent verbs (build time only, not included)</td>
+          <td>Fred Jehle's Spanish verb database (via the <a href="https://www.npmjs.com/package/verbos">verbos</a> package)</td>
+          <td>CC BY-NC-SA 3.0</td></tr>
+        <tr><td>Tie-breaker for disagreements</td>
+          <td><a href="https://dle.rae.es/">Diccionario de la lengua española</a> (RAE), checked by hand</td>
+          <td>—</td></tr>
+      </tbody>
+    </table>
+    <p>Every form was compared with Wiktionary and, for frequent verbs, with Jehle's database;
+      99.7% of forms agree, and every disagreement was resolved by rule. The
+      <a href="https://github.com/mr-sige/reverbo/blob/main/data/verification-report.md">verification report</a>
+      lists them all.</p>
+
+    <h2>License</h2>
+    <p>The code is under the <a href="https://github.com/mr-sige/reverbo/blob/main/LICENSE">MIT license</a>.
+      The verb data is under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+      (<a href="https://github.com/mr-sige/reverbo/blob/main/DATA_LICENSE.md">details</a>).
+      Source and build scripts: <a href="https://github.com/mr-sige/reverbo">github.com/mr-sige/reverbo</a>.</p>
+  </main>
+  <footer class="bottom"><span>Reverbo</span><a href="./">Search</a></footer>
+</body>
+</html>

@@ -56,16 +56,22 @@ The steps are documented in [pipeline/README.md](pipeline/README.md).
 | 2. Generate forms | `data/interim/forms.json` |
 | 3. Frequency ranking | `data/ranking.csv`, `data/tense-frequency.csv` |
 | 4. Verification against independent sources | `data/verification-report.md`, `data/overrides.json` |
-| 5. English meanings | `data/glosses.json` |
-| 6. Build shipped data | `app/data/*.json` |
+| 5. English meanings | `data/interim/glosses.json`, `data/glosses-sample.md` |
+| 6. Build shipped data | `app/data/verbs.json`, `data/ship-stats.json` |
 
 ## Running the app locally
 
 ```bash
-npm run serve
+npm run serve      # http://localhost:8080
 ```
 
-The app is fully static, so it can be served from any static host.
+The app is fully static: deploy the `app/` folder to any static host. Pushes to `main` run the
+tests and deploy `app/` to GitHub Pages (`.github/workflows/pages.yml`; the repository must be
+public and Settings → Pages → Source set to "GitHub Actions").
+
+App code: `app/js/app.js` (page wiring), `app/js/search.js` (search, testable in Node),
+`app/js/render.js` (results and tables), `app/js/lib/` (shared with the build pipeline),
+`app/sw.js` (offline cache). Icons are drawn by `node scripts/icons.mjs`.
 
 ## Data sources and licenses
 

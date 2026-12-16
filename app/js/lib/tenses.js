@@ -34,3 +34,49 @@ export function slotLabel(tense, slot) {
   if (TENSES[tense].slots === 1) return null;
   return PERSONS[slot];
 }
+
+// ---- Display (app) ----
+
+export const PERSONS_EN = ['I', 'you', 'he, she, it; you (formal)', 'we', 'you (plural)', 'they; you (plural formal)'];
+export const IMP_PERSONS_EN = [null, 'you', 'you (formal)', 'let’s', 'you (plural)', 'you (plural formal)'];
+// Reflexive pronoun per slot (finite tenses) and per imperative slot.
+export const REFLEXIVE = ['me', 'te', 'se', 'nos', 'os', 'se'];
+export const IMP_REFLEXIVE = [null, 'te', 'se', 'nos', 'os', 'se'];
+
+// Negative imperative: "no" + present subjunctive (slots as in the affirmative imperative).
+export const NEGATIVE_IMPERATIVE = { mood: 'imp', es: 'imperativo negativo', en: 'negative imperative', slots: 6 };
+
+// Compound tenses: haber in `haber` tense + past participle (masc. sg.). Generated at runtime.
+// Order: by frequency in the corpora (data/tense-frequency-compound.csv).
+export const COMPOUND = {
+  perf: { haber: 'pres', mood: 'ind', es: 'pretérito perfecto compuesto', en: 'present perfect' },
+  plus: { haber: 'impf', mood: 'ind', es: 'pretérito pluscuamperfecto', en: 'past perfect' },
+  psubp: { haber: 'psub', mood: 'sub', es: 'pretérito perfecto de subjuntivo', en: 'present perfect subjunctive' },
+  plusra: { haber: 'isra', mood: 'sub', es: 'pretérito pluscuamperfecto de subjuntivo (-ra)', en: 'past perfect subjunctive (-ra)' },
+  plusse: { haber: 'isse', mood: 'sub', es: 'pretérito pluscuamperfecto de subjuntivo (-se)', en: 'past perfect subjunctive (-se)' },
+  condp: { haber: 'cond', mood: 'ind', es: 'condicional compuesto', en: 'conditional perfect' },
+  futp: { haber: 'fut', mood: 'ind', es: 'futuro compuesto', en: 'future perfect' },
+};
+export const COMPOUND_BY_HABER = Object.fromEntries(Object.entries(COMPOUND).map(([k, c]) => [c.haber, k]));
+
+// Table layout: groups in order, tenses within each group by frequency.
+export const DISPLAY_GROUPS = [
+  { id: 'ind', en: 'Indicative', es: 'Indicativo', tenses: ['pres', 'pret', 'impf', 'fut', 'cond'] },
+  { id: 'sub', en: 'Subjunctive', es: 'Subjuntivo', tenses: ['psub', 'isra', 'isse', 'fsub'] },
+  { id: 'imp', en: 'Imperative', es: 'Imperativo', tenses: ['imp', 'impneg'] },
+  { id: 'nf', en: 'Non-finite forms', es: 'Formas no personales', tenses: ['inf', 'part', 'ger'] },
+  { id: 'comp', en: 'Compound tenses', es: 'Tiempos compuestos', tenses: Object.keys(COMPOUND) },
+];
+
+/** Metadata for any tense key, stored, derived or compound. */
+export function tenseInfo(t) {
+  return TENSES[t] || (t === 'impneg' ? NEGATIVE_IMPERATIVE : COMPOUND[t] && { ...COMPOUND[t], slots: 6 });
+}
+
+/** Person label in Spanish and English: { es: 'tú', en: 'you' } (null for forms without person). */
+export function personLabel(t, slot) {
+  if (t === 'imp' || t === 'impneg') return { es: IMP_PERSONS[slot], en: IMP_PERSONS_EN[slot] };
+  if (t === 'part') return { es: PART_LABELS[slot], en: PART_LABELS[slot] };
+  if (tenseInfo(t).slots === 1) return null;
+  return { es: PERSONS[slot], en: PERSONS_EN[slot] };
+}
