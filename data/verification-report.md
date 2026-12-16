@@ -62,13 +62,22 @@ Rationale per rule:
 
 ## Overrides applied
 
-`data/overrides.json` holds 4 hand-written corrections and 27 generated from
+`data/overrides.json` holds 13 hand-written corrections and 27 generated from
 the resolutions above (rules with action add/remove):
 
 - haber pres.2: add hay. conjugate-esp lists only 'ha'; the impersonal present 'hay' is missing.
 - ir imp.3: add vamos. conjugate-esp gives only 'vayamos'. 'vamos' is the usual nosotros imperative of ir, and it is the host form in 'vámonos'.
 - placer psub.2: remove plega. conjugate-esp adds 'plega' next to 'plazca'; the RAE conjugation table has neither plega nor plegue.
 - placer imp.2: remove plega. Same as the present subjunctive: no 'plega' in the RAE table.
+- ser part.1: remove sida. The participle of ser is used only in compound tenses (ha sido) and is never inflected ('sida' is a noun: AIDS).
+- ser part.2: remove sidos. The participle of ser is used only in compound tenses (ha sido) and is never inflected ('sida' is a noun: AIDS).
+- ser part.3: remove sidas. The participle of ser is used only in compound tenses (ha sido) and is never inflected ('sida' is a noun: AIDS).
+- poder part.1: remove podida. The participle of poder is used only in compound tenses (ha podido) and is never inflected.
+- poder part.2: remove podidos. The participle of poder is used only in compound tenses (ha podido) and is never inflected.
+- poder part.3: remove podidas. The participle of poder is used only in compound tenses (ha podido) and is never inflected.
+- soler part.1: remove solida. The participle of soler is used only in compound tenses (ha solido) and is never inflected.
+- soler part.2: remove solidos. The participle of soler is used only in compound tenses (ha solido) and is never inflected.
+- soler part.3: remove solidas. The participle of soler is used only in compound tenses (ha solido) and is never inflected.
 - elegir: add electo, electa, electos, electas (R2a-participles)
 - maldecir: add maldito, maldita, malditos, malditas (R2a-participles)
 - bendecir: add bendito, bendita, benditos, benditas (R2a-participles)
@@ -81,7 +90,7 @@ The full tables of 60 key irregular verbs (ser, ir, haber, estar, tener, hacer, 
 querer, saber, venir, caber, caer, oír, traer, valer, andar, the -ducir verbs, satisfacer, freír,
 reír, errar, erguir, oler, adquirir…) are in [verification/irregular-check.md](verification/irregular-check.md),
 each cell marked with how many sources agree.
-3228 cells confirmed by both other sources, 646 by one, 26 with a disagreement (all resolved in the report), 0 with no other source.
+3228 cells confirmed by both other sources, 640 by one, 32 with a disagreement (all resolved in the report), 0 with no other source.
 Every ≠ cell was checked by hand and is covered by a rule above (ortho-2010, double conjugations,
 adopted participles). The full tables of the hardest verbs (ir, caber, oír, andar, conducir, freír,
 prever, oler, adquirir) were also read in full; no errors were found.

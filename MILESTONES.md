@@ -49,25 +49,31 @@ Each milestone ends with a review by the project owner before the next one start
 - Compound (estimated from haber's tenses): perfecto, pluscuamperfecto, perfecto de subj.,
   pluscuamperfecto de subj. (-ra, -se), condicional perfecto, futuro perfecto
 
-## M2: Verification (step 4) 🟢 (2026-12-16)
+## M2: Verification (step 4) ✅ (2026-12-16)
 
 - [x] Wiktionary conjugation tables parsed (Source B): 6,860 of our verbs
 - [x] Jehle/verbos parsed (Source C): 581 of our verbs
 - [x] Every verb × tense × person compared: 444,602 cells, 99.70% agree
-- [x] 1,401 disagreements in 8 rules, 0 unresolved; 42 overrides
+- [x] 1,401 disagreements in 9 rules, 0 unresolved
 - [x] 60 key irregular verbs checked by hand (`data/verification/irregular-check.md`)
 - [x] Clitic stripping checked against 189,764 Wiktionary combined forms
 - [x] 94 verbs missing from conjugate-esp added from Wiktionary (the step-1 cross-check)
 - [x] `data/verification-report.md`
 - [x] RAE checked by hand for reinar, aferrar, placer, elegir, bendecir, maldecir (2026-12-16); 17 rare verbs (R8) remain "pending"
-- [ ] **Review:** the report
+- [x] **Review:** accepted (2026-12-16)
 
-## M3: Shipped data (steps 5–6) ⬜
+## M3: Shipped data (steps 5–6) 🟢 (2026-12-16)
 
-- [ ] English meanings (max ~5 senses; pronominal senses grouped separately; verbs with no meaning flagged)
-- [ ] Compact data format (`glosses: { en: [...] }`, ready for more languages)
-- [ ] `app/data/*.json` with size statistics (raw and gzipped)
-- [ ] **Review:** data file and size statistics
+- [x] English meanings from Wiktionary: max 5 senses, pronominal senses grouped separately
+  (986 verbs), region/register labels; sample in `data/glosses-sample.md`
+- [x] Verbs with no meaning flagged (`data/glosses-missing.csv`) and not shipped: 3,723, nearly all
+  false verbs from noun/adjective homographs (malvado → malvar); 12 real ones got hand-written meanings
+- [x] Irregular marking, two levels, computed from the forms (`app/js/lib/irregular.js`):
+  764 irregular, 1,497 spelling changes only, 4,677 regular
+- [x] Compact data format (`app/js/lib/data.js`; `glosses: { en: [...] }`, ready for more languages)
+- [x] `app/data/verbs.json`: 6,938 verbs (6,123 with corpus evidence), 450,821 forms;
+  5.7 MB raw, 1.3 MB gzip, 0.8 MB brotli; parse + index ≈ 0.65 s in Node (`data/ship-stats.json`)
+- [ ] **Review:** data file, meanings and size statistics
 
 ## M4: The app ⬜
 

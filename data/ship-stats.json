@@ -1,0 +1,16 @@
+{
+  "verbs": 6938,
+  "withEvidence": 6123,
+  "pronominalOnly": 161,
+  "alsoPronominal": 3046,
+  "irregular": 764,
+  "spellingOnly": 1497,
+  "regular": 4677,
+  "forms": 450821,
+  "indexKeys": 325698,
+  "bytes": 6005728,
+  "gzip": 1332796,
+  "brotli": 868528,
+  "parseMs": 227,
+  "indexMs": 425
+}

@@ -22,6 +22,8 @@ npm run data         # all steps in order
 | 4d | `04d-irregular-check.mjs` | final forms, Wiktionary, verbos | `data/verification/irregular-check.md` |
 | 4e | `04e-missing-verbs.mjs` (`data:resolve`) | Wiktionary, word frequencies | `data/added-verbs.json` |
 | 4f | `04f-report.mjs` | all of the above | `data/verification-report.md` |
+| 5 | `05-glosses.mjs` | kaikki.org extract, `data/glosses-extra.json` | `data/interim/glosses.json`, `data/glosses-missing.csv` |
+| 6 | `06-ship.mjs` | forms, ranking, glosses | `app/data/verbs.json`, `data/ship-stats.json` |
 
 `npm run data` runs steps 0–4 (except 4c/4e). Steps 4c and 4e write committed, reviewed inputs
 (`overrides.json`, `added-verbs.json`). Run `npm run data:resolve` after changing
@@ -91,6 +93,35 @@ database (verbos package, ~650 frequent verbs; build-time only, its license is n
   Wiktionary table (≥ 95%), so they are verified too.
 
 The result is `data/verification-report.md`.
+
+## Step 5: meanings
+
+English glosses come from Wiktionary (kaikki.org extract), at most 5 per group, in Wiktionary's
+order (most common sense first). Obsolete, archaic and rare senses are used only when nothing else
+is left. Region and register tags become short labels: "(Spain, colloquial) to kid".
+
+- **Pronominal senses** are tagged "reflexive"/"pronominal" on the base verb's page (the -se pages
+  only point back to it). They go to a separate group, unless the pronoun is optional ("sometimes")
+  or the sense is also transitive. quedar: "to stay" → quedarse.
+- Pronominal-only verbs (arrepentirse) take all senses of their page.
+- "Alternative form of X" verbs (trasmitir) take X's meanings and keep `alt: X`.
+- Long glosses are shortened: long explanatory parentheses are dropped, then the gloss is cut at a
+  clause boundary (70 characters).
+- `data/glosses-extra.json` holds hand-written meanings for a few real verbs Wiktionary lacks.
+
+Verbs with no meaning are listed in `data/glosses-missing.csv` and **not shipped**. Nearly all of
+them are false verbs that only exist because of noun/adjective homographs (malvado → malvar,
+era → erar, site → sitar), so leaving them out also removes noise from lookups.
+
+## Step 6: shipped data
+
+`app/data/verbs.json`, format documented in `app/js/lib/data.js`: one verb per line, ordered by
+frequency, with the 13 stored tenses packed in one string. The reverse index is built in the browser.
+
+**Irregularity** (`app/js/lib/irregular.js`, also used by the app) compares each form with the form a
+regular verb would have. If they sound the same (c/qu/z, g/gu/j, gü, intervocalic y, accent shifts,
+tañó for tañió) the form is a spelling change (level 1, saqué, venzo, actúo, leyó); otherwise it is
+irregular (level 2, quepo, tuve, duermo). The verb's level is its highest form.
 
 ### Known limitations
 

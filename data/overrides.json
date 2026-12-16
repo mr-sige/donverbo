@@ -45,6 +45,105 @@
       ],
       "reason": "Same as the present subjunctive: no 'plega' in the RAE table.",
       "source": "RAE DLE, placer: conjugation table (checked by hand, 2026-12-16)"
+    },
+    {
+      "verb": "ser",
+      "tense": "part",
+      "slot": 1,
+      "op": "remove",
+      "forms": [
+        "sida"
+      ],
+      "reason": "The participle of ser is used only in compound tenses (ha sido) and is never inflected ('sida' is a noun: AIDS).",
+      "source": "hand (conjugate-esp and Wiktionary generate inflected participles for every verb)"
+    },
+    {
+      "verb": "ser",
+      "tense": "part",
+      "slot": 2,
+      "op": "remove",
+      "forms": [
+        "sidos"
+      ],
+      "reason": "The participle of ser is used only in compound tenses (ha sido) and is never inflected ('sida' is a noun: AIDS).",
+      "source": "hand (conjugate-esp and Wiktionary generate inflected participles for every verb)"
+    },
+    {
+      "verb": "ser",
+      "tense": "part",
+      "slot": 3,
+      "op": "remove",
+      "forms": [
+        "sidas"
+      ],
+      "reason": "The participle of ser is used only in compound tenses (ha sido) and is never inflected ('sida' is a noun: AIDS).",
+      "source": "hand (conjugate-esp and Wiktionary generate inflected participles for every verb)"
+    },
+    {
+      "verb": "poder",
+      "tense": "part",
+      "slot": 1,
+      "op": "remove",
+      "forms": [
+        "podida"
+      ],
+      "reason": "The participle of poder is used only in compound tenses (ha podido) and is never inflected.",
+      "source": "hand (conjugate-esp and Wiktionary generate inflected participles for every verb)"
+    },
+    {
+      "verb": "poder",
+      "tense": "part",
+      "slot": 2,
+      "op": "remove",
+      "forms": [
+        "podidos"
+      ],
+      "reason": "The participle of poder is used only in compound tenses (ha podido) and is never inflected.",
+      "source": "hand (conjugate-esp and Wiktionary generate inflected participles for every verb)"
+    },
+    {
+      "verb": "poder",
+      "tense": "part",
+      "slot": 3,
+      "op": "remove",
+      "forms": [
+        "podidas"
+      ],
+      "reason": "The participle of poder is used only in compound tenses (ha podido) and is never inflected.",
+      "source": "hand (conjugate-esp and Wiktionary generate inflected participles for every verb)"
+    },
+    {
+      "verb": "soler",
+      "tense": "part",
+      "slot": 1,
+      "op": "remove",
+      "forms": [
+        "solida"
+      ],
+      "reason": "The participle of soler is used only in compound tenses (ha solido) and is never inflected.",
+      "source": "hand (conjugate-esp and Wiktionary generate inflected participles for every verb)"
+    },
+    {
+      "verb": "soler",
+      "tense": "part",
+      "slot": 2,
+      "op": "remove",
+      "forms": [
+        "solidos"
+      ],
+      "reason": "The participle of soler is used only in compound tenses (ha solido) and is never inflected.",
+      "source": "hand (conjugate-esp and Wiktionary generate inflected participles for every verb)"
+    },
+    {
+      "verb": "soler",
+      "tense": "part",
+      "slot": 3,
+      "op": "remove",
+      "forms": [
+        "solidas"
+      ],
+      "reason": "The participle of soler is used only in compound tenses (ha solido) and is never inflected.",
+      "source": "hand (conjugate-esp and Wiktionary generate inflected participles for every verb)"
     }
   ],
   "fromVerification": [

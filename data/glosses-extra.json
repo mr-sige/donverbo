@@ -1,0 +1,17 @@
+{
+  "_doc": "Hand-written English glosses for real verbs that Wiktionary has no verb entry for (see data/glosses-missing.csv). Used by pipeline/05-glosses.mjs.",
+  "verbs": {
+    "teledirigir": { "en": ["to operate by remote control", "to guide remotely"] },
+    "trasponer": { "en": ["to move across, to go beyond", "to transpose, to move to another place"], "enPron": ["to go out of sight; to set (the sun)", "to doze off"] },
+    "trasvasar": { "en": ["to decant, to pour from one container into another", "to transfer (water between river basins)"] },
+    "sobreexcitar": { "en": ["to overexcite"] },
+    "rejuntar": { "en": ["to gather together, to collect", "to grout (tiles)"], "enPron": ["(colloquial) to move in together, to shack up"] },
+    "malhumorar": { "en": ["to put in a bad mood"] },
+    "descolorir": { "en": ["to discolour, to fade"] },
+    "desvergonzarse": { "en": ["to lose all shame, to be insolent"] },
+    "indisciplinar": { "en": ["to make undisciplined"], "enPron": ["to become undisciplined, to rebel"] },
+    "carbonatar": { "en": ["to carbonate"] },
+    "compinchar": { "enPron": ["(colloquial) to team up, to collude"], "en": [] },
+    "interlinear": { "en": ["to interline, to write between the lines"] }
+  }
+}

@@ -16,7 +16,9 @@
     "data:rank": "node pipeline/03b-rank.mjs",
     "data:verify": "node pipeline/04a-wiktionary-forms.mjs && node pipeline/04b-verify.mjs && node pipeline/04d-irregular-check.mjs && node pipeline/04f-report.mjs",
     "data:resolve": "node pipeline/04c-overrides.mjs && node pipeline/04e-missing-verbs.mjs",
-    "data": "npm run data:download && npm run data:candidates && npm run data:forms && npm run data:nonverbs && npm run data:rank && npm run data:verify",
+    "data:glosses": "node pipeline/05-glosses.mjs",
+    "data:ship": "node pipeline/06-ship.mjs",
+    "data": "npm run data:download && npm run data:candidates && npm run data:forms && npm run data:nonverbs && npm run data:rank && npm run data:verify && npm run data:glosses && npm run data:ship",
     "test": "node --test \"tests/**/*.test.js\""
   },
   "devDependencies": {
