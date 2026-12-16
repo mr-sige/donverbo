@@ -23,6 +23,28 @@
       ],
       "reason": "conjugate-esp gives only 'vayamos'. 'vamos' is the usual nosotros imperative of ir, and it is the host form in 'vámonos'.",
       "source": "RAE DPD, ir, 1.1 (vamos / vayamos as the imperative)"
+    },
+    {
+      "verb": "placer",
+      "tense": "psub",
+      "slot": 2,
+      "op": "remove",
+      "forms": [
+        "plega"
+      ],
+      "reason": "conjugate-esp adds 'plega' next to 'plazca'; the RAE conjugation table has neither plega nor plegue.",
+      "source": "RAE DLE, placer: conjugation table (checked by hand, 2026-12-16)"
+    },
+    {
+      "verb": "placer",
+      "tense": "imp",
+      "slot": 2,
+      "op": "remove",
+      "forms": [
+        "plega"
+      ],
+      "reason": "Same as the present subjunctive: no 'plega' in the RAE table.",
+      "source": "RAE DLE, placer: conjugation table (checked by hand, 2026-12-16)"
     }
   ],
   "fromVerification": [
@@ -34,7 +56,7 @@
       "forms": [
         "electo"
       ],
-      "resolution": "R2-accept-variants",
+      "resolution": "R2a-participles",
       "source": "Wiktionary"
     },
     {
@@ -45,7 +67,7 @@
       "forms": [
         "electa"
       ],
-      "resolution": "R2-accept-variants",
+      "resolution": "R2a-participles",
       "source": "Wiktionary"
     },
     {
@@ -56,7 +78,7 @@
       "forms": [
         "electos"
       ],
-      "resolution": "R2-accept-variants",
+      "resolution": "R2a-participles",
       "source": "Wiktionary"
     },
     {
@@ -67,7 +89,7 @@
       "forms": [
         "electas"
       ],
-      "resolution": "R2-accept-variants",
+      "resolution": "R2a-participles",
       "source": "Wiktionary"
     },
     {
@@ -78,7 +100,7 @@
       "forms": [
         "maldito"
       ],
-      "resolution": "R2-accept-variants",
+      "resolution": "R2a-participles",
       "source": "Wiktionary"
     },
     {
@@ -89,7 +111,7 @@
       "forms": [
         "maldita"
       ],
-      "resolution": "R2-accept-variants",
+      "resolution": "R2a-participles",
       "source": "Wiktionary"
     },
     {
@@ -100,7 +122,7 @@
       "forms": [
         "malditos"
       ],
-      "resolution": "R2-accept-variants",
+      "resolution": "R2a-participles",
       "source": "Wiktionary"
     },
     {
@@ -111,7 +133,7 @@
       "forms": [
         "malditas"
       ],
-      "resolution": "R2-accept-variants",
+      "resolution": "R2a-participles",
       "source": "Wiktionary"
     },
     {
@@ -122,7 +144,7 @@
       "forms": [
         "bendito"
       ],
-      "resolution": "R2-accept-variants",
+      "resolution": "R2a-participles",
       "source": "Wiktionary"
     },
     {
@@ -133,7 +155,7 @@
       "forms": [
         "bendita"
       ],
-      "resolution": "R2-accept-variants",
+      "resolution": "R2a-participles",
       "source": "Wiktionary"
     },
     {
@@ -144,7 +166,7 @@
       "forms": [
         "benditos"
       ],
-      "resolution": "R2-accept-variants",
+      "resolution": "R2a-participles",
       "source": "Wiktionary"
     },
     {
@@ -155,128 +177,7 @@
       "forms": [
         "benditas"
       ],
-      "resolution": "R2-accept-variants",
-      "source": "Wiktionary"
-    },
-    {
-      "verb": "aferrar",
-      "tense": "imp",
-      "slot": 1,
-      "op": "add",
-      "forms": [
-        "afierra"
-      ],
-      "resolution": "R2-accept-variants",
-      "source": "Wiktionary"
-    },
-    {
-      "verb": "aferrar",
-      "tense": "imp",
-      "slot": 2,
-      "op": "add",
-      "forms": [
-        "afierre"
-      ],
-      "resolution": "R2-accept-variants",
-      "source": "Wiktionary"
-    },
-    {
-      "verb": "aferrar",
-      "tense": "imp",
-      "slot": 5,
-      "op": "add",
-      "forms": [
-        "afierren"
-      ],
-      "resolution": "R2-accept-variants",
-      "source": "Wiktionary"
-    },
-    {
-      "verb": "aferrar",
-      "tense": "pres",
-      "slot": 0,
-      "op": "add",
-      "forms": [
-        "afierro"
-      ],
-      "resolution": "R2-accept-variants",
-      "source": "Wiktionary"
-    },
-    {
-      "verb": "aferrar",
-      "tense": "pres",
-      "slot": 1,
-      "op": "add",
-      "forms": [
-        "afierras"
-      ],
-      "resolution": "R2-accept-variants",
-      "source": "Wiktionary"
-    },
-    {
-      "verb": "aferrar",
-      "tense": "pres",
-      "slot": 2,
-      "op": "add",
-      "forms": [
-        "afierra"
-      ],
-      "resolution": "R2-accept-variants",
-      "source": "Wiktionary"
-    },
-    {
-      "verb": "aferrar",
-      "tense": "pres",
-      "slot": 5,
-      "op": "add",
-      "forms": [
-        "afierran"
-      ],
-      "resolution": "R2-accept-variants",
-      "source": "Wiktionary"
-    },
-    {
-      "verb": "aferrar",
-      "tense": "psub",
-      "slot": 0,
-      "op": "add",
-      "forms": [
-        "afierre"
-      ],
-      "resolution": "R2-accept-variants",
-      "source": "Wiktionary"
-    },
-    {
-      "verb": "aferrar",
-      "tense": "psub",
-      "slot": 1,
-      "op": "add",
-      "forms": [
-        "afierres"
-      ],
-      "resolution": "R2-accept-variants",
-      "source": "Wiktionary"
-    },
-    {
-      "verb": "aferrar",
-      "tense": "psub",
-      "slot": 2,
-      "op": "add",
-      "forms": [
-        "afierre"
-      ],
-      "resolution": "R2-accept-variants",
-      "source": "Wiktionary"
-    },
-    {
-      "verb": "aferrar",
-      "tense": "psub",
-      "slot": 5,
-      "op": "add",
-      "forms": [
-        "afierren"
-      ],
-      "resolution": "R2-accept-variants",
+      "resolution": "R2a-participles",
       "source": "Wiktionary"
     },
     {
@@ -287,18 +188,7 @@
       "forms": [
         "pluguieren"
       ],
-      "resolution": "R2-accept-variants",
-      "source": "Wiktionary"
-    },
-    {
-      "verb": "placer",
-      "tense": "imp",
-      "slot": 2,
-      "op": "add",
-      "forms": [
-        "plegue"
-      ],
-      "resolution": "R2-accept-variants",
+      "resolution": "R2b-placer-plugo",
       "source": "Wiktionary"
     },
     {
@@ -309,7 +199,7 @@
       "forms": [
         "pluguieran"
       ],
-      "resolution": "R2-accept-variants",
+      "resolution": "R2b-placer-plugo",
       "source": "Wiktionary"
     },
     {
@@ -320,7 +210,7 @@
       "forms": [
         "pluguiesen"
       ],
-      "resolution": "R2-accept-variants",
+      "resolution": "R2b-placer-plugo",
       "source": "Wiktionary"
     },
     {
@@ -331,18 +221,7 @@
       "forms": [
         "pluguieron"
       ],
-      "resolution": "R2-accept-variants",
-      "source": "Wiktionary"
-    },
-    {
-      "verb": "placer",
-      "tense": "psub",
-      "slot": 2,
-      "op": "add",
-      "forms": [
-        "plegue"
-      ],
-      "resolution": "R2-accept-variants",
+      "resolution": "R2b-placer-plugo",
       "source": "Wiktionary"
     },
     {

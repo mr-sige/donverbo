@@ -59,7 +59,7 @@ Each milestone ends with a review by the project owner before the next one start
 - [x] Clitic stripping checked against 189,764 Wiktionary combined forms
 - [x] 94 verbs missing from conjugate-esp added from Wiktionary (the step-1 cross-check)
 - [x] `data/verification-report.md`
-- [ ] RAE check by hand for the rules marked "pending" (dle.rae.es blocks automated access)
+- [x] RAE checked by hand for reinar, aferrar, placer, elegir, bendecir, maldecir (2026-12-16); 17 rare verbs (R8) remain "pending"
 - [ ] **Review:** the report
 
 ## M3: Shipped data (steps 5–6) ⬜
