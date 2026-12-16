@@ -73,7 +73,7 @@ conjugation rules. **They should be confirmed by hand in a browser** (list below
 `;
 const counts = new Map();
 for (const r of rows) counts.set(r.resolution, (counts.get(r.resolution) || 0) + 1);
-md += `| M-manual-override | ${counts.get('M-manual-override') || 0} | hand-written override | checked | Fixed in \`overrides.json\` by hand (hay, vamos). |\n`;
+md += `| M-manual-override | ${counts.get('M-manual-override') || 0} | hand-written override | checked | Fixed in \`overrides.json\` by hand (hay, vamos, placer without plega). |\n`;
 for (const r of res) md += `| ${r.id} | ${counts.get(r.id) || 0} | ${r.action} | ${r.rae} | ${r.decision} |\n`;
 md += '\nRationale per rule:\n\n';
 for (const r of res) md += `- **${r.id}:** ${r.rationale}\n`;

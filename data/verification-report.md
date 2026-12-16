@@ -33,7 +33,7 @@ conjugation rules. **They should be confirmed by hand in a browser** (list below
 
 | Rule | Cells | Action | RAE | Decision |
 |---|---|---|---|---|
-| M-manual-override | 4 | hand-written override | checked | Fixed in `overrides.json` by hand (hay, vamos). |
+| M-manual-override | 4 | hand-written override | checked | Fixed in `overrides.json` by hand (hay, vamos, placer without plega). |
 | R1-reinar | 22 | remove | checked | Remove the stressed-í variants (reína, reíne...). reinar is a regular verb: reina, reine. |
 | R2a-participles | 12 | add | checked | Add the irregular participles electo, bendito, maldito (with their feminine and plural forms). |
 | R2b-placer-plugo | 4 | add | checked | Add the plural of placer's old preterite stem: pluguieron, pluguieran, pluguiesen, pluguieren. |
