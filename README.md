@@ -65,9 +65,9 @@ The steps are documented in [pipeline/README.md](pipeline/README.md).
 npm run serve      # http://localhost:8080
 ```
 
-The app is fully static: deploy the `app/` folder to any static host. Pushes to `main` run the
-tests and deploy `app/` to GitHub Pages (`.github/workflows/pages.yml`; the repository must be
-public and Settings → Pages → Source set to "GitHub Actions").
+The app is fully static: deploy the `app/` folder to any static host. It is hosted on Vercel
+(framework preset "Other", root directory `app`, no build command). GitHub Actions runs the tests
+on every push (`.github/workflows/test.yml`).
 
 App code: `app/js/app.js` (page wiring), `app/js/search.js` (search, testable in Node),
 `app/js/render.js` (results and tables), `app/js/lib/` (shared with the build pipeline),

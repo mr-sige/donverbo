@@ -89,15 +89,14 @@ Each milestone ends with a review by the project owner before the next one start
 - [x] Attribution page (`about.html`)
 - [x] Tests: vinieras, dijeron, supiéramos, quepa, oyendo, yendo, dímelo, dáselo, levantaos,
       vámonos, poniéndoselo, hubiese, cupiera, condujo, fue, ve, sé, como (`tests/lookup.test.js`)
-- [x] Deployment workflow (tests on every push; Pages deploy once the repo is public)
-- [ ] Pages switched on (repo owner: make the repo public, Settings → Pages → Source: GitHub Actions)
+- [x] Tests run on every push (GitHub Actions)
+- [ ] Deployment: Vercel (preset Other, root directory `app`, no build), set up by the owner
 - [ ] **Review:** the app
 
 - Tense order: keep the mood groups, and order tenses within each group by measured frequency.
 - License: MIT for code, CC BY-SA 4.0 for data.
-- Hosting: GitHub Pages (via GitHub Actions), later Vercel too. Shipped data is committed; raw downloads are not.
+- Hosting: Vercel (2026-12-16: GitHub Pages dropped). Shipped data is committed; raw downloads are not.
 
 ## Open items
 
-- Enable GitHub Pages (needs the repo public, or a paid plan): owner action.
-- Vercel: deploy the `app/` folder as a static site (no build step).
+_None._
