@@ -9,7 +9,8 @@ such as `vinieras`, `dijo`, `dímelo` or `levantándose`, and you get:
 4. the full conjugation table, with the matching cell highlighted
 
 Verbs only. No ads, no accounts, no backend. It works offline once loaded, and it can
-be added to a phone's home screen.
+be added to a phone's home screen. The Vercel site counts anonymous page views with
+Vercel Web Analytics (no cookies); the words you look up are never sent.
 
 **Live: [donverbo.bzzz.hu](https://donverbo.bzzz.hu)** · [![Test](https://github.com/mr-sige/donverbo/actions/workflows/test.yml/badge.svg)](https://github.com/mr-sige/donverbo/actions/workflows/test.yml)
 
