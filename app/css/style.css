@@ -58,7 +58,7 @@ small { display: block; font-weight: 500; text-transform: none; letter-spacing: 
   flex: none;
 }
 .logo span { color: var(--fg); -webkit-text-stroke: 0; text-shadow: none; }
-.search { flex: 1; min-width: 0; }
+.search { flex: 1; min-width: 0; position: relative; }
 .search input {
   width: 100%;
   font: 700 20px/1.2 var(--sans);
@@ -71,6 +71,16 @@ small { display: block; font-weight: 500; text-transform: none; letter-spacing: 
   -webkit-appearance: none;
   appearance: none;
 }
+.search input { padding-right: 52px; }
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.search .clear {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  width: 36px; height: 36px; padding: 0;
+  font: 700 24px/1 var(--sans); color: var(--ink);
+  background: var(--teal); border: 2px solid var(--fg); border-radius: 0; cursor: pointer;
+}
+.search .clear:hover, .search .clear:focus-visible { background: var(--pink); outline: none; }
+.search .clear[hidden] { display: none; }
 .search input::placeholder { color: var(--muted); font-weight: 500; }
 .search input:focus { outline: none; box-shadow: var(--shadow-pink); }
 
@@ -239,7 +249,8 @@ sup { color: var(--teal); }
   .top { gap: 10px; padding: 10px 12px 12px; }
   .logo { font-size: 17px; padding: 7px 6px 6px; }
   .logo span { display: none; }
-  .search input { font-size: 18px; padding: 9px 10px; }
+  .search input { font-size: 18px; padding: 9px 48px 9px 10px; }
+  .search .clear { width: 34px; height: 34px; right: 6px; }
   main { padding: 16px 12px 32px; }
   .tenses { grid-template-columns: 1fr; }
   .matches .what { font-size: 18px; }
