@@ -4,6 +4,8 @@ import { createDB, search, cleanQuery } from './search.js';
 import { renderResults, hashFor } from './render.js';
 
 const input = document.getElementById('q');
+const clearBtn = document.querySelector('.search .clear');
+const syncClear = () => (clearBtn.hidden = !input.value);
 const out = document.getElementById('results');
 const intro = document.getElementById('intro');
 const status = document.getElementById('status');
@@ -47,6 +49,7 @@ function show({ query, lemma }) {
 }
 
 input.addEventListener('input', () => {
+  syncClear();
   const query = input.value;
   setHash(query.trim() ? hashFor(query) : '#', settled);
   settled = false;
@@ -64,9 +67,18 @@ document.querySelector('form.search').addEventListener('submit', (e) => {
 window.addEventListener('hashchange', () => {
   const state = readHash();
   if (input.value.trim() !== state.query) input.value = state.query;
+  syncClear();
   settled = true;
   show(state);
   if (document.activeElement !== input) window.scrollTo({ top: 0 });
+});
+
+// The × button empties the box and keeps the keyboard open for the next word.
+clearBtn.addEventListener('click', () => {
+  input.value = '';
+  settled = true; // the cleared state gets its own history entry, so Back returns to the word
+  input.dispatchEvent(new Event('input'));
+  input.focus();
 });
 
 // Keyboard: "/" focuses the search box, Escape clears it.
@@ -84,6 +96,7 @@ document.addEventListener('keydown', (e) => {
 // ---- start ----
 
 input.value = readHash().query;
+syncClear();
 show(readHash());
 
 const t0 = performance.now();
