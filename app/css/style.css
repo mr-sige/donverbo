@@ -196,8 +196,8 @@ main { flex: 1; width: 100%; min-width: 0; max-width: 1180px; margin: 0 auto; pa
 .tense table { width: 100%; border-collapse: collapse; }
 .tense th, .tense td { text-align: left; padding: 5px 10px; vertical-align: top; border-top: 1px solid #2e2a3a; }
 .tense tr:first-child th, .tense tr:first-child td { border-top: 0; }
-.tense th { width: 34%; font: 500 13px var(--mono); color: var(--muted); white-space: nowrap; }
-.tense td { font-size: 17px; overflow-wrap: anywhere; }
+.tense th { width: 1%; font: 500 13px var(--mono); color: var(--muted); }
+.tense td { font-size: 17px; overflow-wrap: break-word; }
 .hit-row { background: rgba(31, 229, 207, 0.08); }
 
 .form { color: var(--fg); text-decoration: none; }

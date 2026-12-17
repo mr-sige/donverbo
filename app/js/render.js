@@ -92,7 +92,8 @@ function tenseCard(verb, t, pron, db, hits) {
       ])
       : [h('span', { class: 'none', title: 'this form does not exist (defective verb)' }, '—')];
     rows.push(h('tr', { class: hit ? 'hit-row' : null },
-      p ? h('th', { scope: 'row', title: p.en }, p.es) : null,
+      // a break opportunity after each slash, so 'ellos/ellas/ustedes' can wrap and keep the column narrow
+      p ? h('th', { scope: 'row', title: p.en }, p.es.replace(/\//g, '/\u200b')) : null,
       h('td', { colspan: p ? null : 2 }, cells)));
   }
   return h('section', { class: 'tense' + (hits.some((m) => m.t === t) ? ' has-hit' : ''), id: `t-${t}` },

@@ -13,6 +13,8 @@ be added to a phone's home screen.
 
 **Live: [donverbo.bzzz.hu](https://donverbo.bzzz.hu)** · [![Test](https://github.com/mr-sige/donverbo/actions/workflows/test.yml/badge.svg)](https://github.com/mr-sige/donverbo/actions/workflows/test.yml)
 
+![DonVerbo showing levantándose: levantarse, gerund, with meanings and the conjugation table](docs/screenshot.webp)
+
 > **Status:** in development. See [MILESTONES.md](MILESTONES.md).
 
 ## Features
