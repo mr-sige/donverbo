@@ -68,8 +68,10 @@ npm run serve      # http://localhost:8080
 ```
 
 The app is fully static: deploy the `app/` folder to any static host. It is hosted on Vercel at
-[donverbo.bzzz.hu](https://donverbo.bzzz.hu) (framework preset "Other", root directory `app`, no build command). GitHub Actions runs the tests
-on every push (`.github/workflows/test.yml`).
+[donverbo.bzzz.hu](https://donverbo.bzzz.hu) (framework preset "Other", root directory `app`, no build command), and on
+GitHub Pages at [mr-sige.github.io/donverbo](https://mr-sige.github.io/donverbo/) (`.github/workflows/pages.yml`,
+deployed from `main` after the tests pass). GitHub Actions runs the tests on every push and pull request
+(`.github/workflows/test.yml`).
 
 App code: `app/js/app.js` (page wiring), `app/js/search.js` (search, testable in Node),
 `app/js/render.js` (results and tables), `app/js/lib/` (shared with the build pipeline),

@@ -1,4 +1,4 @@
-# Runs the tests on every push and pull request. Deployment is done by Vercel (root directory: app/).
+# Runs the tests on every push and pull request. Deployment: Vercel (root directory app/) and GitHub Pages (pages.yml).
 name: Test
 
 on:
