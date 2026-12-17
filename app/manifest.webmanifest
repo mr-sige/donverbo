@@ -1,6 +1,6 @@
 {
-  "name": "Reverbo: Spanish verb lookup",
-  "short_name": "Reverbo",
+  "name": "DonVerbo: Spanish verb lookup",
+  "short_name": "DonVerbo",
   "description": "Type any Spanish verb form and find its infinitive, tense, meaning and conjugation table.",
   "lang": "en",
   "start_url": "./",

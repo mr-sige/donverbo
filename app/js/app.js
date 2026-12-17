@@ -1,4 +1,4 @@
-// Reverbo app: loads the data, wires the search box to the URL hash, renders results.
+// DonVerbo app: loads the data, wires the search box to the URL hash, renders results.
 import { decodeData } from './lib/data.js';
 import { createDB, search, cleanQuery } from './search.js';
 import { renderResults, hashFor } from './render.js';
@@ -43,7 +43,7 @@ function show({ query, lemma }) {
   if (!db) return;
   const result = search(db, query);
   out.replaceChildren(renderResults(result, lemma, db));
-  document.title = query ? `${query} · Reverbo` : 'Reverbo · Spanish verb lookup';
+  document.title = query ? `${query} · DonVerbo` : 'DonVerbo · Spanish verb lookup';
 }
 
 input.addEventListener('input', () => {

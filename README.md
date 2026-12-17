@@ -1,4 +1,4 @@
-# Reverbo
+# DonVerbo
 
 **A reverse conjugator for Spanish verbs.** Type any verb form you meet while reading,
 such as `vinieras`, `dijo`, `dímelo` or `levantándose`, and you get:

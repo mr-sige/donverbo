@@ -1,10 +1,10 @@
-// Service worker: makes Reverbo work offline.
+// Service worker: makes DonVerbo work offline.
 // Everything is cached on install. Afterwards:
 //  - app files (HTML, JS, CSS, icons): network first, so a new deploy shows at once; the cache is the
 //    fallback when offline or when the network takes longer than 3 s.
 //  - the verb data (5 MB): cache first, refreshed in the background (the next visit gets the update).
 // Change VERSION only when the list of files changes.
-const VERSION = 'reverbo-v1';
+const VERSION = 'donverbo-v1';
 const FILES = [
   './',
   'index.html',

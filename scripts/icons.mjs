@@ -4,15 +4,16 @@ import { writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 
 const BG = [0x0e, 0x0d, 0x12], PINK = [0xff, 0x3e, 0xa5], TEAL = [0x1f, 0xe5, 0xcf], CREAM = [0xf5, 0xf1, 0xe8];
-// Design on a 32×32 grid: teal block offset behind a pink block with a cream border, and a pixel "R".
-const R = ['1110', '1001', '1001', '1110', '1100', '1010', '1001'];
+// Design on a 32×32 grid: teal block offset behind a pink block with a cream border, and a pixel "D".
+// The letter D on a 6×7 grid of 2×2 cells, with a rounded right side.
+const D = ['111100', '110110', '110011', '110011', '110011', '110110', '111100'];
 function shapes() {
   const s = [];
   s.push({ x: 0, y: 0, w: 32, h: 32, c: BG });
   s.push({ x: 8, y: 8, w: 19, h: 19, c: TEAL });
   s.push({ x: 5, y: 5, w: 19, h: 19, c: CREAM });
   s.push({ x: 6, y: 6, w: 17, h: 17, c: PINK });
-  R.forEach((row, y) => [...row].forEach((b, x) => b === '1' && s.push({ x: 9 + x * 3, y: 7 + y * 2 + 1, w: 3, h: 2, c: BG })));
+  D.forEach((row, y) => [...row].forEach((b, x) => b === '1' && s.push({ x: 9 + x * 2, y: 8 + y * 2, w: 2, h: 2, c: BG })));
   return s;
 }
 
