@@ -11,7 +11,7 @@ such as `vinieras`, `dijo`, `dímelo` or `levantándose`, and you get:
 Verbs only. No ads, no accounts, no backend. It works offline once loaded, and it can
 be added to a phone's home screen.
 
-**Live: [reverbo.bzzz.hu](https://reverbo.bzzz.hu)**
+**Live: [donverbo.bzzz.hu](https://donverbo.bzzz.hu)**
 
 > **Status:** in development. See [MILESTONES.md](MILESTONES.md).
 
@@ -68,7 +68,7 @@ npm run serve      # http://localhost:8080
 ```
 
 The app is fully static: deploy the `app/` folder to any static host. It is hosted on Vercel at
-[reverbo.bzzz.hu](https://reverbo.bzzz.hu) (framework preset "Other", root directory `app`, no build command). GitHub Actions runs the tests
+[donverbo.bzzz.hu](https://donverbo.bzzz.hu) (framework preset "Other", root directory `app`, no build command). GitHub Actions runs the tests
 on every push (`.github/workflows/test.yml`).
 
 App code: `app/js/app.js` (page wiring), `app/js/search.js` (search, testable in Node),

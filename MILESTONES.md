@@ -90,7 +90,7 @@ Each milestone ends with a review by the project owner before the next one start
 - [x] Tests: vinieras, dijeron, supiéramos, quepa, oyendo, yendo, dímelo, dáselo, levantaos,
       vámonos, poniéndoselo, hubiese, cupiera, condujo, fue, ve, sé, como (`tests/lookup.test.js`)
 - [x] Tests run on every push (GitHub Actions)
-- [x] Deployment: Vercel (preset Other, root directory `app`, no build) at https://reverbo.bzzz.hu (2026-12-16)
+- [x] Deployment: Vercel (preset Other, root directory `app`, no build) at https://donverbo.bzzz.hu (2026-12-16)
 - [ ] **Review:** the app
 
 - Tense order: keep the mood groups, and order tenses within each group by measured frequency.
