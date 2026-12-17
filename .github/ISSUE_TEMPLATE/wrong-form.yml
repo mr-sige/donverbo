@@ -1,0 +1,23 @@
+name: Wrong form or meaning
+description: A conjugation, a meaning or a lookup result that is wrong
+labels: [data]
+body:
+  - type: input
+    id: typed
+    attributes:
+      label: What did you type?
+      placeholder: vinieras
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what should it be?
+      placeholder: The preterite of … is shown as …, but it should be …
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source (optional)
+      description: Ideally the RAE entry (https://dle.rae.es/…) or another dictionary.

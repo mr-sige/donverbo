@@ -2,7 +2,15 @@
   "name": "donverbo",
   "version": "0.1.0",
   "private": true,
-  "description": "Spanish verb lookup: a reverse conjugator",
+  "description": "DonVerbo: a Spanish reverse conjugator. Type any verb form, get the infinitive, tense, meaning and full table.",
+  "homepage": "https://donverbo.bzzz.hu",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mr-sige/donverbo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mr-sige/donverbo/issues"
+  },
   "license": "MIT",
   "type": "module",
   "engines": {

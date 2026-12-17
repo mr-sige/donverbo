@@ -13,4 +13,7 @@ They are derived from:
 - **@jirimracek/conjugate-esp** (conjugations), MIT.
 
 Fred Jehle's verb database (via the `verbos` package, CC BY-NC-SA 3.0) is used only at build time,
-to check conjugations. None of its content is included in the shipped data.
+to check conjugations. None of its content is included in the shipped data. The verification
+reports in `data/verification/` and `data/verification-report.md` quote Jehle's version of
+individual table cells where it differs from the other sources (197 cells, mostly typos in
+that database), with attribution, to document how each disagreement was resolved.

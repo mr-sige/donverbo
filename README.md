@@ -11,7 +11,7 @@ such as `vinieras`, `dijo`, `dímelo` or `levantándose`, and you get:
 Verbs only. No ads, no accounts, no backend. It works offline once loaded, and it can
 be added to a phone's home screen.
 
-**Live: [donverbo.bzzz.hu](https://donverbo.bzzz.hu)**
+**Live: [donverbo.bzzz.hu](https://donverbo.bzzz.hu)** · [![Test](https://github.com/mr-sige/donverbo/actions/workflows/test.yml/badge.svg)](https://github.com/mr-sige/donverbo/actions/workflows/test.yml)
 
 > **Status:** in development. See [MILESTONES.md](MILESTONES.md).
 
@@ -74,6 +74,11 @@ on every push (`.github/workflows/test.yml`).
 App code: `app/js/app.js` (page wiring), `app/js/search.js` (search, testable in Node),
 `app/js/render.js` (results and tables), `app/js/lib/` (shared with the build pipeline),
 `app/sw.js` (offline cache). Icons are drawn by `node scripts/icons.mjs`.
+
+## Contributing
+
+Found a wrong form or meaning? [Open an issue](https://github.com/mr-sige/donverbo/issues/new/choose).
+To fix data or work on the app, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Data sources and licenses
 
