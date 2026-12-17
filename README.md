@@ -15,7 +15,6 @@ be added to a phone's home screen.
 
 ![DonVerbo showing levantándose: levantarse, gerund, with meanings and the conjugation table](docs/screenshot.webp)
 
-
 ## Features
 
 - Instant search that ignores accents and case (`hablo` also finds `habló`; `n` matches `ñ`).
