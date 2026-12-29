@@ -1,23 +1,11 @@
 // Rendering: search results, verb details and the conjugation table (DOM, no framework).
-import { attachClitics } from './lib/spanish.js';
-import { irregularity } from './lib/irregular.js';
-import { DISPLAY_GROUPS, COMPOUND, REFLEXIVE, IMP_REFLEXIVE, tenseInfo, personLabel } from './lib/tenses.js';
+import { h } from './lib/dom.js';
+import { cellForms } from './lib/cells.js';
+import { DISPLAY_GROUPS, tenseInfo, personLabel } from './lib/tenses.js';
 
 /** URL hash for a query and an optional selected verb: "#hubiera+dicho/decir". */
 export function hashFor(query, lemma) {
   return '#' + encodeURIComponent(query.trim()).replace(/%20/g, '+') + (lemma ? '/' + encodeURIComponent(lemma) : '');
-}
-
-/** Tiny element builder: h('p', { class: 'x' }, 'text', child, ...). */
-function h(tag, attrs, ...children) {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs || {})) {
-    if (v == null || v === false) continue;
-    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
-    else el.setAttribute(k, v === true ? '' : v);
-  }
-  for (const c of children.flat(Infinity)) if (c != null && c !== false) el.append(c);
-  return el;
 }
 
 const IRR_LABEL = ['regular', 'spelling changes', 'irregular'];
@@ -42,36 +30,6 @@ function describeMatch(m) {
 }
 
 // ---- table ----
-
-/** The forms shown in one cell: [{ text, bare, level, note }]. */
-function cellForms(verb, t, s, pron, db) {
-  const lemma = verb.lemma;
-  const notes = verb.notes || {};
-  if (COMPOUND[t]) {
-    const haber = db.verbs[db.haber].forms[COMPOUND[t].haber][s][0];
-    return verb.forms.part[0].map((p) => ({
-      text: (pron ? REFLEXIVE[s] + ' ' : '') + `${haber} ${p}`,
-      key: `${haber} ${p}`,
-      level: irregularity(lemma, 'part', 0, p),
-    }));
-  }
-  if (t === 'impneg') {
-    return verb.forms.psub[s].map((f) => ({
-      text: 'no ' + (pron ? IMP_REFLEXIVE[s] + ' ' : '') + f,
-      key: f,
-      level: irregularity(lemma, 'psub', s, f),
-    }));
-  }
-  return (verb.forms[t][s] || []).map((f) => {
-    let text = f;
-    if (pron) {
-      if (t === 'imp') text = attachClitics(f, [IMP_REFLEXIVE[s]]);
-      else if (t === 'inf' || t === 'ger') text = attachClitics(f, ['se']);
-      else if (t !== 'part') text = REFLEXIVE[s] + ' ' + f;
-    }
-    return { text, key: f, level: irregularity(lemma, t, s, f), note: notes[`${t}.${s}.${f}`] };
-  });
-}
 
 function tenseCard(verb, t, pron, db, hits) {
   const info = tenseInfo(t);
@@ -161,6 +119,7 @@ function detail(result, query, db) {
         h('span', { class: 'badge', title: verb.rank ? 'frequency rank in news, web and film subtitles' : 'not found in the corpora' },
           verb.rank ? `#${verb.rank.toLocaleString('en')} most used` : 'rare'))),
     matchList,
+    h('a', { class: 'primary practice-verb', href: `practice.html#${encodeURIComponent(verb.lemma)}` }, 'Practice ', h('span', { lang: 'es' }, verb.lemma)),
     verb.alt ? h('p', { class: 'alt' }, 'Also spelled ', h('a', { href: hashFor(verb.alt), lang: 'es' }, verb.alt), '.') : null,
     h('div', { class: 'meanings' }, blocks),
     h('div', { class: 'table-bar' },
