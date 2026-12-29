@@ -4,17 +4,22 @@
 //    fallback when offline or when the network takes longer than 3 s.
 //  - the verb data (5 MB): cache first, refreshed in the background (the next visit gets the update).
 // Change VERSION only when the list of files changes.
-const VERSION = 'donverbo-v2';
+const VERSION = 'donverbo-v3';
 const FILES = [
   './',
   'index.html',
   'about.html',
+  'practice.html',
   'css/style.css',
   'js/app.js',
   'js/analytics.js',
   'js/search.js',
   'js/render.js',
+  'js/practice.js',
+  'js/quiz.js',
+  'js/lib/cells.js',
   'js/lib/data.js',
+  'js/lib/dom.js',
   'js/lib/irregular.js',
   'js/lib/lookup.js',
   'js/lib/spanish.js',
