@@ -27,6 +27,8 @@ Vercel Web Analytics (no cookies); the words you look up are never sent.
 - Full tables: indicative, subjunctive (including future subjunctive), imperative
   (affirmative and negative), non-finite forms and compound tenses. Irregular forms
   are marked.
+- A tense guide (`tenses.html`): what each tense is for, with examples, a regular and an irregular
+  verb. Every tense in a table links to its explanation.
 - Every lookup is a URL (`#vinieras`), so it can be bookmarked and the back button works.
 
 ## Repository layout
@@ -75,7 +77,8 @@ deployed from `main` after the tests pass). GitHub Actions runs the tests on eve
 (`.github/workflows/test.yml`).
 
 App code: `app/js/app.js` (page wiring), `app/js/search.js` (search, testable in Node),
-`app/js/render.js` (results and tables), `app/js/lib/` (shared with the build pipeline),
+`app/js/render.js` (results and tables),
+`app/js/guide.js` (tense guide page; its texts are in `app/js/lib/guide.js`), `app/js/lib/` (shared with the build pipeline),
 `app/sw.js` (offline cache). Icons are drawn by `node scripts/icons.mjs`.
 
 ## Contributing

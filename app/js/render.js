@@ -2,6 +2,7 @@
 import { attachClitics } from './lib/spanish.js';
 import { irregularity } from './lib/irregular.js';
 import { DISPLAY_GROUPS, COMPOUND, REFLEXIVE, IMP_REFLEXIVE, tenseInfo, personLabel } from './lib/tenses.js';
+import { guideHref } from './lib/guide.js';
 
 /** URL hash for a query and an optional selected verb: "#hubiera+dicho/decir". */
 export function hashFor(query, lemma) {
@@ -9,7 +10,7 @@ export function hashFor(query, lemma) {
 }
 
 /** Tiny element builder: h('p', { class: 'x' }, 'text', child, ...). */
-function h(tag, attrs, ...children) {
+export function h(tag, attrs, ...children) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
     if (v == null || v === false) continue;
@@ -97,7 +98,8 @@ function tenseCard(verb, t, pron, db, hits) {
       h('td', { colspan: p ? null : 2 }, cells)));
   }
   return h('section', { class: 'tense' + (hits.some((m) => m.t === t) ? ' has-hit' : ''), id: `t-${t}` },
-    h('h3', {}, info.en, h('small', { lang: 'es' }, info.es)),
+    h('h3', {}, info.en, h('small', { lang: 'es' }, info.es),
+      h('a', { class: 'guide-link', href: guideHref(t), 'aria-label': `When to use it: ${info.en}` }, '?')),
     h('table', {}, h('tbody', {}, rows)));
 }
 
@@ -126,7 +128,8 @@ function detail(result, query, db) {
     return h('li', {},
       parts ? h('span', { class: 'parts', lang: 'es' }, parts) : null,
       h('span', { class: 'what' }, d.en),
-      h('span', { class: 'what-es', lang: 'es' }, d.es));
+      h('span', { class: 'what-es', lang: 'es' }, d.es),
+      h('a', { class: 'when', href: guideHref(m.t) }, 'When is it used?'));
   }));
 
   const enPron = verb.glossesPron?.en;
