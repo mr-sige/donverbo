@@ -1,9 +1,9 @@
-# Runs the tests on every push and pull request. Deployment: Vercel (root directory app/) and GitHub Pages (pages.yml).
+# Runs the tests on every push to main and dev, and on pull requests. Deployment: Vercel (root directory app/) and GitHub Pages (pages.yml).
 name: Test
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
   workflow_dispatch:
 

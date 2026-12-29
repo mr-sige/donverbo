@@ -29,6 +29,8 @@ Vercel Web Analytics (no cookies); the words you look up are never sent.
   are marked.
 - Practice (`practice.html`): recognize a form (tap its verb, tense and person) or produce one
   (type it). Choose the tenses and verbs; forms you miss come back. Progress stays on the device.
+- A tense guide (`tenses.html`): what each tense is for, with examples, a regular and an irregular
+  verb. Every tense in a table links to its explanation.
 - Every lookup is a URL (`#vinieras`), so it can be bookmarked and the back button works.
 
 ## Repository layout
@@ -73,12 +75,16 @@ npm run serve      # http://localhost:8080
 The app is fully static: deploy the `app/` folder to any static host. It is hosted on Vercel at
 [donverbo.bzzz.hu](https://donverbo.bzzz.hu) (framework preset "Other", root directory `app`, no build command), and on
 GitHub Pages at [mr-sige.github.io/donverbo](https://mr-sige.github.io/donverbo/) (`.github/workflows/pages.yml`,
-deployed from `main` after the tests pass). GitHub Actions runs the tests on every push and pull request
+deployed from `main` after the tests pass). GitHub Actions runs the tests on every push to `main` and `dev`
 (`.github/workflows/test.yml`).
+
+New work goes to the `dev` branch, which Vercel serves at [dev.donverbo.bzzz.hu](https://dev.donverbo.bzzz.hu) for
+testing. `dev` is merged into `main` once it is approved.
 
 App code: `app/js/app.js` (page wiring), `app/js/search.js` (search, testable in Node),
 `app/js/render.js` (results and tables), `app/js/practice.js` (practice screens),
-`app/js/quiz.js` (practice questions and checking, testable in Node), `app/js/lib/` (shared with the build pipeline),
+`app/js/quiz.js` (practice questions and checking, testable in Node),
+`app/js/guide.js` (tense guide page; its texts are in `app/js/lib/guide.js`), `app/js/lib/` (shared with the build pipeline),
 `app/sw.js` (offline cache). Icons are drawn by `node scripts/icons.mjs`.
 
 ## Contributing
