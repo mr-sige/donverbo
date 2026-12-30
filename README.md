@@ -28,7 +28,7 @@ Vercel Web Analytics (no cookies); the words you look up are never sent.
   (affirmative and negative), non-finite forms and compound tenses. Irregular forms
   are marked.
 - Practice (`practice.html`): recognize a form (tap its verb, tense and person) or produce one
-  (type it). Choose the tenses and verbs; forms you miss come back. Progress stays on the device.
+  (type it). Choose the tenses and verbs (all, regular only or irregular only); forms you miss come back. Progress stays on the device.
 - A tense guide (`tenses.html`): what each tense is for, with examples, a regular and an irregular
   verb. Every tense in a table links to its explanation.
 - Every lookup is a URL (`#vinieras`), so it can be bookmarked and the back button works.

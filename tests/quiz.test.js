@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { decodeData } from '../app/js/lib/data.js';
 import {
-  QUIZ_TENSES, DEFAULT_SETTINGS, cleanSettings, createQuizDB, answers, readings, pool, itemKey, newRound,
+  QUIZ_TENSES, DEFAULT_SETTINGS, SIZES, cleanSettings, createQuizDB, answers, readings, pool, itemKey, newRound,
   recognizeQuestion, checkRecognize, checkProduce,
 } from '../app/js/quiz.js';
 
@@ -36,10 +36,17 @@ test('readings list every tense and person of a form', () => {
 });
 
 test('the pool follows the settings', () => {
-  const items = pool(db, { ...DEFAULT_SETTINGS, size: 50, tenses: ['pret'], irregular: true, vosotros: false });
+  const items = pool(db, { ...DEFAULT_SETTINGS, size: 50, tenses: ['pret'], kind: 'irregular', vosotros: false });
   assert.ok(items.length > 0);
   for (const it of items) {
     assert.ok(db.verbs[it.v].rank <= 50 && db.verbs[it.v].irr === 2 && it.t === 'pret' && it.s !== 4);
+  }
+  const regular = pool(db, { ...DEFAULT_SETTINGS, kind: 'regular' });
+  const has = (lemma) => regular.some((it) => it.v === id(lemma));
+  assert.ok(has('hablar') && has('comer') && has('vivir'));
+  assert.ok(!has('tener') && !has('buscar') && !has('abrir')); // irregular, spelling change, irregular participle
+  for (const size of SIZES) {
+    assert.equal(newRound(db, { ...DEFAULT_SETTINGS, mode: 'produce', kind: 'regular', size, tenses: ['pres'] }).length, 10);
   }
   const persons = pool(db, DEFAULT_SETTINGS).filter((it) => it.v === id('ocurrir')).map((it) => it.s);
   assert.deepEqual([...new Set(persons)], [2, 5]);
@@ -102,5 +109,8 @@ test('produce: right, accent, wrong, empty', () => {
 test('settings from storage are cleaned', () => {
   assert.deepEqual(cleanSettings(null), DEFAULT_SETTINGS);
   assert.deepEqual(cleanSettings({ mode: 'x', tenses: ['nope'], size: 7 }), DEFAULT_SETTINGS);
+  assert.equal(cleanSettings({ kind: 'regular' }).kind, 'regular');
+  assert.equal(cleanSettings({ kind: 'nope' }).kind, 'all');
+  assert.equal(cleanSettings({ irregular: true }).kind, 'irregular'); // saved before "Regular only" existed
   assert.deepEqual(cleanSettings({ tenses: ['fut', 'pres'] }).tenses, ['pres', 'fut']);
 });

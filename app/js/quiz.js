@@ -11,12 +11,14 @@ import { COMPOUND, DISPLAY_GROUPS } from './lib/tenses.js';
 export const QUIZ_TENSES = DISPLAY_GROUPS.filter((g) => g.id !== 'nf').flatMap((g) => g.tenses);
 export const DEFAULT_TENSES = ['pres', 'pret', 'impf', 'perf', 'fut'];
 export const SIZES = [50, 100, 500];
+/** Which verbs to ask, by their irregularity level. Spelling-change verbs (busqué, leyó) are only in "all". */
+const KINDS = { all: () => true, regular: (irr) => irr === 0, irregular: (irr) => irr === 2 };
 export const ROUND = 10;
 const MAX_MISSED_FIRST = 3; // forms missed before that open a round
 const MAX_TENSE_OPTIONS = 6;
 const VOSOTROS = 4;
 
-export const DEFAULT_SETTINGS = { mode: 'recognize', tenses: DEFAULT_TENSES, size: 100, irregular: false, vosotros: true };
+export const DEFAULT_SETTINGS = { mode: 'recognize', tenses: DEFAULT_TENSES, size: 100, kind: 'all', vosotros: true };
 
 /** Settings read from storage: anything missing or unknown falls back to the default. */
 export function cleanSettings(raw) {
@@ -26,7 +28,7 @@ export function cleanSettings(raw) {
     mode: r.mode === 'produce' ? 'produce' : 'recognize',
     tenses: tenses.length ? tenses : [...DEFAULT_TENSES],
     size: SIZES.includes(r.size) ? r.size : DEFAULT_SETTINGS.size,
-    irregular: r.irregular === true,
+    kind: Object.hasOwn(KINDS, r.kind) ? r.kind : r.irregular === true ? 'irregular' : 'all', // r.irregular: saved by an older version
     vosotros: r.vosotros !== false,
   };
 }
@@ -62,7 +64,7 @@ export function readings(db, v, form) {
 /** The items the settings allow; `only` limits them to one verb (index). */
 export function pool(db, settings, only = null) {
   const verbs = only != null ? [only] : db.verbs.flatMap((v, i) => (
-    v.rank && v.rank <= settings.size && !v.alt && (!settings.irregular || v.irr === 2) ? [i] : []));
+    v.rank && v.rank <= settings.size && !v.alt && KINDS[settings.kind](v.irr) ? [i] : []));
   const items = [];
   for (const v of verbs) {
     const thirdOnly = THIRD_PERSON_ONLY.has(db.verbs[v].lemma);

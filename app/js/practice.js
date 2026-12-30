@@ -104,9 +104,8 @@ function setup() {
       mode('produce', 'Produce', 'tener → ?', 'Type the form yourself')),
     group('Tenses', 3, tenses),
     only == null ? group('Most used verbs', 3, SIZES.map((n) => option(`Top ${n}`, '', settings.size === n, set({ size: n })))) : null,
-    only == null ? group('Which ones', 2, [
-      option('All verbs', '', !settings.irregular, set({ irregular: false })),
-      option('Irregular only', '', settings.irregular, set({ irregular: true }))]) : null,
+    only == null ? group('Which ones', 3, [['all', 'All verbs'], ['regular', 'Regular only'], ['irregular', 'Irregular only']]
+      .map(([kind, label]) => option(label, '', settings.kind === kind, set({ kind })))) : null,
     h('label', { class: 'check' },
       h('input', { type: 'checkbox', checked: settings.vosotros, onchange: (e) => set({ vosotros: e.currentTarget.checked })() }),
       h('span', {}, 'Include ', es('vosotros'))),
