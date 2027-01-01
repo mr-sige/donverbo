@@ -2,6 +2,7 @@
 // practice.html#venir practices one verb. (After the #, so analytics never sees the verb.)
 import { decodeData } from './lib/data.js';
 import { h } from './lib/dom.js';
+import { switcher } from './switcher.js';
 import { PERSONS, IMP_PERSONS, tenseInfo } from './lib/tenses.js';
 import {
   QUIZ_TENSES, DEFAULT_TENSES, SIZES, ROUND, cleanSettings, createQuizDB, itemKey, pool, missedIn, newRound,
@@ -49,7 +50,7 @@ const es = (text) => h('span', { lang: 'es' }, text);
 // ---- screens ----
 
 function show(header, view, cls) {
-  top.replaceChildren(...header);
+  top.replaceChildren(...header.filter((el) => el !== switcher), switcher);
   main.className = cls;
   main.replaceChildren(...view.filter(Boolean));
   window.scrollTo(0, 0);

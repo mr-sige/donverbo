@@ -11,7 +11,7 @@ const sample = () => h('span', { class: 'show' },
   h('span', { lang: 'es' }, 'tenemos · ', h('span', { class: 'form irr2' }, 'tengo'), ' · ', h('span', { class: 'form irr1' }, 'busqué')));
 
 const buttons = THEMES.map((t) => h('button', {
-  type: 'button', class: 'theme', 'data-theme': t.id, onclick: () => { theme.set(t.id); sync(); },
+  type: 'button', class: 'theme', 'data-theme': t.id, onclick: () => theme.set(t.id),
 },
 h('span', { class: 'name' }, t.name, h('span', { class: 'state' })),
 h('span', { class: 'about' }, t.about),
@@ -27,5 +27,4 @@ function sync() {
 
 document.getElementById('themes').append(...buttons);
 sync();
-window.addEventListener('pageshow', sync);
-window.addEventListener('storage', sync);
+window.addEventListener('themechange', sync);

@@ -3,16 +3,17 @@
 (function () {
   const KEY = 'donverbo-theme';
   const root = document.documentElement;
-  function apply() {
-    let name = null;
+  function apply(chosen) {
+    let name = chosen;
     try {
-      name = localStorage.getItem(KEY);
+      name = chosen || localStorage.getItem(KEY);
     } catch {
       // storage is blocked: the default theme
     }
     root.dataset.theme = /^[a-z]+$/.test(name || '') ? name : 'neon';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+    window.dispatchEvent(new Event('themechange')); // for the theme button and the Colors page
   }
   window.donverboTheme = {
     get: () => root.dataset.theme,
@@ -20,10 +21,9 @@
       try {
         localStorage.setItem(KEY, name);
       } catch {
-        root.dataset.theme = name; // at least on this page
-        return;
+        // storage is blocked: the choice lasts for this page only
       }
-      apply();
+      apply(name);
     },
   };
   apply();
