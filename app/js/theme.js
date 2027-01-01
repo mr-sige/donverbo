@@ -13,7 +13,7 @@
     root.dataset.theme = /^[a-z]+$/.test(name || '') ? name : 'neon';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
-    window.dispatchEvent(new Event('themechange')); // for the theme button and the Colors page
+    window.dispatchEvent(new Event('themechange')); // for the theme button
   }
   window.donverboTheme = {
     get: () => root.dataset.theme,

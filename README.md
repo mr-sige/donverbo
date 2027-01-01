@@ -27,7 +27,7 @@ Vercel Web Analytics (no cookies); the words you look up are never sent.
 - Full tables: indicative, subjunctive (including future subjunctive), imperative
   (affirmative and negative), non-finite forms and compound tenses. Irregular forms
   are marked.
-- Colors (`themes.html`): six color themes, saved on the device; the colors are at the top of
+- Six color themes, chosen with the button at the top right and saved on the device; the colors are at the top of
   `app/css/style.css`.
 - Practice (`practice.html`): recognize a form (tap its verb, tense and person) or produce one
   (type it). Choose the tenses and verbs (all, regular only or irregular only); forms you miss come back. Progress stays on the device.
